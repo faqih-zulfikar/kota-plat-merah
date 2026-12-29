@@ -1,0 +1,9 @@
+{
+  "name": "kota-plat-merah",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "durable_objects": {"bindings": [{"name": "RUANG", "class_name": "Ruang"}, {"name": "CATATAN", "class_name": "Catatan"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["Ruang", "Catatan"]}],
+  // Rahasia (jangan ditulis di sini): KUNCI = kunci halaman moderasi, GARAM = pengacak sidik alamat IP
+  "vars": {"ASAL": "https://faqih-zulfikar.github.io"}
+}
