@@ -1,1 +1,14 @@
-{"name":"kota-plat-merah-server","private":true,"type":"module","scripts":{"dev":"wrangler dev --port 8787","uji":"node uji/saring.test.mjs","deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4.177.0"}}
+{
+  "name": "kota-plat-merah-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "uji": "node uji/saring.test.mjs",
+    "deploy": "wrangler deploy",
+    "dev-jatah": "node -e \"fs.rmSync('.wrangler/jatah',{recursive:true,force:true})\" && wrangler dev --port 8788 --persist-to .wrangler/jatah --var SUARA_PESAN:20"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
