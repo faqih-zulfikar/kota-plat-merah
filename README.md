@@ -11,7 +11,7 @@ Mencoba di laptop: jalankan `npx serve` di folder ini, lalu buka alamat yang mun
 
 Wilayah (daftar `WIL`, dibangun saat pertama dimasuki): Kota, Dalam Kantor Dinas, Atap Gedung, Basement B2, Jakarta Mini, dan Kompleks Kemenkeu. Tempat-tempatnya berasal dari Office Rush, Running PNS, Ojol Rush, dan PNS Fight Club.
 
-Kompleks Kemenkeu (`bangunKemenkeu()`) mengikuti foto udara: Djuanda I dan II, Badan Kebijakan Fiskal, DJA, Gedung Dhanapala, taman tengah, dan lapangan. Masuknya dari Kementerian Keuangan di Jakarta Mini.
+Kompleks Kemenkeu (`bangunKemenkeu()`) mengikuti foto udara: Djuanda I dan II, Badan Kebijakan Fiskal, DJA, Gedung Dhanapala, taman tengah, dan lapangan. Masuknya dari Kementerian Keuangan di Jakarta Mini. Gedung Djuanda dibuat khusus oleh `djuandaNyata()`: teksturnya digambar kode, kacanya memantulkan langit kota (`pantulan()`), dan bahannya lebih ringan di HP (`bahanNyata()`).
 
 Menambah tempat: tambahkan entri di akhir `TEMPAT` (enam yang pertama jangan digeser, nomornya dipakai server), lalu bangunannya di `bangunKota()`, `bangunKantor()`, `bangunAtap()`, `bangunB2()`, `bangunJakarta()`, atau `bangunKemenkeu()`. Bila wilayah baru melewati batas posisi, lebarkan `gerak` di `server/src/index.js`.
 
