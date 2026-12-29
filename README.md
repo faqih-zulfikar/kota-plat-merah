@@ -9,7 +9,9 @@ Kota 3D satir di browser yang menyatukan Office Rush, Running PNS, Ojol Rush, da
 
 Mencoba di laptop: jalankan `npx serve` di folder ini, lalu buka alamat yang muncul.
 
-Menambah tempat: tambahkan entri di `TEMPAT`, lalu bangunannya di `bangunKota()`.
+Wilayah (daftar `WIL`, dibangun saat pertama dimasuki): Kota, Dalam Kantor Dinas, Atap Gedung, Basement B2, dan Jakarta Mini. Totalnya 37 tempat dari Office Rush, Running PNS, Ojol Rush, dan PNS Fight Club.
+
+Menambah tempat: tambahkan entri di akhir `TEMPAT` (enam yang pertama jangan digeser, nomornya dipakai server), lalu bangunannya di `bangunKota()`, `bangunKantor()`, `bangunAtap()`, `bangunB2()`, atau `bangunJakarta()`. Bila wilayah baru melewati batas posisi, lebarkan `gerak` di `server/src/index.js`.
 
 ## Server online (folder `server/`)
 

@@ -8,7 +8,7 @@ const MAKS=25,UMUM=12,JAM=3600e3;
 const J=JSON.stringify,angka=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.max(a,Math.min(b,v)):0},bulat=(v,m)=>{v=v|0;return v>=0&&v<=m?v:0};
 const LK=[3,7,3,1,5,5,1];                      /* nilai tertinggi: kulit, baju, celana, perempuan, jilbab, topi, kacamata */
 const tampang=a=>LK.map((m,i)=>bulat(Array.isArray(a)?a[i]:0,m));
-const gerak=d=>Array.isArray(d)?[+angka(d[0],-93,93).toFixed(2),+angka(d[1],-88,93).toFixed(2),+angka(d[2],-7,7).toFixed(2),+angka(d[3],0,13).toFixed(1),bulat(d[4],6)]:[0,28,3.14,0,0];
+const gerak=d=>Array.isArray(d)?[+angka(d[0],-93,1030).toFixed(2),+angka(d[1],-125,125).toFixed(2),+angka(d[2],-7,7).toFixed(2),+angka(d[3],0,13).toFixed(1),bulat(d[4],7)]:[0,28,3.14,0,0];
 async function sidik(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].slice(0,10).map(x=>x.toString(16).padStart(2,'0')).join('')}
 function tutupDengan(kode,alasan){const[a,b]=Object.values(new WebSocketPair());b.accept();b.close(kode,alasan);return new Response(null,{status:101,webSocket:a})}
 

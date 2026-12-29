@@ -1,14 +1,14 @@
 // Server asli: SRV=alamat KUNCI=... node uji/server.test.mjs
 // Jalankan `npm run dev` dulu, dengan .dev.vars berisi UJI=1, KUNCI, dan GARAM. Lalu: node uji/server.test.mjs
 import assert from 'node:assert/strict';
-const B=process.env.SRV||'localhost:8787',AMAN=process.env.SRV?'s':'',ASAL=process.env.SRV?'https://faqih-zulfikar.github.io':'http://localhost:1',tidur=ms=>new Promise(r=>setTimeout(r,AMAN&&ms<1000&&ms!==200?ms*3:ms)),acak=()=>[...crypto.getRandomValues(new Uint8Array(5))].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');let nd=0;
-export function orang(r,nm,{origin=ASAL,ua='uji'+(++nd),did='did-'+nd+'-'+Date.now(),halo=true}={}){return new Promise((ok,no)=>{const w=new WebSocket(`ws${AMAN}://${B}/ws?d=${did}&r=${r}`,{headers:{origin,'user-agent':ua}}),o={w,did,ua,p:[],kirim:m=>w.send(typeof m==='string'?m:JSON.stringify(m)),ambil:t=>o.p.filter(m=>m.t===t)};
+const B=process.env.SRV||'localhost:8787',AMAN=process.env.SRV?'s':'',ASAL=process.env.SRV?'https://faqih-zulfikar.github.io':'http://localhost:1',tidur=ms=>new Promise(r=>setTimeout(r,AMAN&&ms<1000&&ms!==200?ms*3:ms)),acak=()=>[...crypto.getRandomValues(new Uint8Array(5))].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');let nd=0;const putaran=acak(); /* identitas unik, supaya blokir sisa putaran lama tidak ikut */
+export function orang(r,nm,{origin=ASAL,ua='uji'+putaran+(++nd),did='did-'+nd+'-'+Date.now(),halo=true}={}){return new Promise((ok,no)=>{const w=new WebSocket(`ws${AMAN}://${B}/ws?d=${did}&r=${r}`,{headers:{origin,'user-agent':ua}}),o={w,did,ua,p:[],kirim:m=>w.send(typeof m==='string'?m:JSON.stringify(m)),ambil:t=>o.p.filter(m=>m.t===t)};
   const t=setTimeout(()=>no(Error('lama')),AMAN?20000:8000);w.onmessage=e=>{if(e.data==='q'){o.pong=1;return}const m=JSON.parse(e.data);o.p.push(m);if(m.t==='siap'){o.id=m.id;clearTimeout(t);ok(o)}};w.onclose=e=>{o.kode=e.code;clearTimeout(t);ok(o)};w.onerror=()=>{};w.onopen=()=>{if(halo)o.kirim({t:'halo',nm,lk:[1,99,'x',1,2,0,1],d:[1,2,3,0,0]})}})}
 const lulus=n=>console.log('LULUS',n);
 if(process.argv[1].endsWith('server.test.mjs')){
 await Promise.all([(async()=>{const r=acak(),a=await orang(r,'Budi'),b=await orang(r,'kontol');await tidur(200);
   assert.equal(b.p[0].orang[0].nm,'Budi');assert.deepEqual(b.p[0].orang[0].lk,[1,0,0,1,2,0,1]);assert.equal(a.ambil('masuk')[0].o.nm,'Warga');lulus('masuk, nama disaring, tampang dibatasi');
-  a.kirim({t:'g',d:[5000,'x',1,99,3]});a.kirim('bukan json');a.kirim('{"t":"g","d":null}');a.kirim('p');await tidur(201);assert.deepEqual(b.ambil('g')[0].d,[93,0,1,13,3]);assert.ok(a.pong);assert.equal(a.kode,undefined);lulus('gerak dibatasi, pesan rusak aman, detak');
+  a.kirim({t:'g',d:[5000,'x',1,99,3]});a.kirim('bukan json');a.kirim('{"t":"g","d":null}');a.kirim('p');await tidur(201);assert.deepEqual(b.ambil('g')[0].d,[1030,0,1,13,3]);assert.ok(a.pong);assert.equal(a.kode,undefined);lulus('gerak dibatasi, pesan rusak aman, detak');
   a.kirim({t:'c',s:'halo <b>warga</b> anjing'});await tidur(100);a.kirim({t:'c',s:'cek judi.com'});await tidur(201);assert.equal(b.ambil('c')[0].s,'halo <b>warga</b> ***');assert.equal(b.ambil('c').length,1);assert.equal(a.ambil('tolak').length,1);lulus('chat disaring');
   for(let i=0;i<10;i++)a.kirim({t:'c',s:'spam '+i});await tidur(300);assert.ok(b.ambil('c').length<=4);lulus('chat dibatasi kecepatannya');
   a.w.close();await tidur(300);assert.equal(b.ambil('keluar')[0].i,a.id);b.w.close();lulus('keluar diumumkan')})(),
