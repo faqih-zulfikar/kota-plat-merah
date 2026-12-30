@@ -1,6 +1,6 @@
 /* Ruang balapan Ojol Rush: 2 sampai 10 pemain, satu kode 5 huruf.
    Server memegang giliran (lobi, hitung mundur, jalan), urutan titik cek, dan waktu selesai; gerak motor hanya diteruskan.
-   Pesan klien: halo, siap, rute, mulai, g (gerak), cp (titik cek), pukul (ayunan, atau kena seseorang yang memang dekat). */
+   Pesan klien: halo, siap, rute, mulai, g (gerak), cp (titik cek), sudah (tuan rumah menutup balapan), pukul (ayunan, atau kena seseorang yang memang dekat). */
 import {DurableObject} from 'cloudflare:workers';
 import {namaAman} from './saring.js';
 import {pukulan,jauh} from './pukulan.js';
@@ -24,6 +24,7 @@ export class Balap extends DurableObject{
     if(!a.id)return;const p=this.pemain(),tuan=p[0]===ws;
     if(m.t==='g'){if(r.st!==1||!Array.isArray(m.d))return;const d=m.d;a.tk=kini;ws.serializeAttachment(a);const f=(d[7]|0)&15;this.pos.set(a.id,[angka(d[0],-900,4200),angka(d[1],-3,340),angka(d[2],-4600,900)]);/* x, y, z, arah, laju, miring, angkat, titik cek, tanda (1 ranger, 2 pakai kode, 4 jatuh, 8 terbang) */this.semua({t:'g',i:a.id,d:[+angka(d[0],-900,4200).toFixed(2),+angka(d[1],-3,f&8?340:40).toFixed(2),+angka(d[2],-4600,900).toFixed(2),+angka(d[3],-7,7).toFixed(3),+angka(d[4],-8,120).toFixed(2),+angka(d[5],-1,1).toFixed(2),+angka(d[6],-3,3).toFixed(2),a.cp||0,f]},ws);return}
     if(m.t==='pukul'){if(r.st!==1||kini<r.t0)return;const q=pukulan(m,1);if(!q||!this.jatah(a.id,'k',4,8))return;if(q.k){const w=p.find(w=>w.deserializeAttachment().id===q.k);if(!w||w===ws||jauh(this.pos.get(a.id),this.pos.get(q.k))>9)return;try{w.send(J({t:'pukul',i:a.id,...q}))}catch{}}else this.semua({t:'pukul',i:a.id,...q},ws);return}
+    if(m.t==='sudah'){/* tuan rumah yang sudah finis boleh menutup balapan sebelum semua sampai */if(tuan&&r.st===1&&a.fin)await this.hasil();return}
     if(m.t==='siap'){if(r.st===1||!this.jatah(a.id,'s',1,5))return;a.siap=m.v?1:0;ws.serializeAttachment(a);this.kabar()}
     else if(m.t==='rute'){if(!tuan||r.st===1||!this.jatah(a.id,'r',2,8))return;r.rute=bulat(m.i,NRUTE-1);await this.simpan();for(const w of p){const q=w.deserializeAttachment();q.siap=0;w.serializeAttachment(q)}this.kabar()}
     else if(m.t==='mulai'){if(!tuan||r.st===1)return;if(p.length<2)return ws.send(J({t:'info',s:'Tunggu satu rekan lagi.'}));if(p.slice(1).some(w=>!w.deserializeAttachment().siap))return ws.send(J({t:'info',s:'Masih ada yang belum siap.'}));r.st=1;r.ncp=Math.max(2,bulat(m.ncp,60));r.t0=kini+HITUNG;const slot={};p.forEach((w,i)=>{const q=w.deserializeAttachment();Object.assign(q,{cp:0,fin:0,tcp:r.t0,siap:0});w.serializeAttachment(q);slot[q.id]=i});await this.simpan();await this.ctx.storage.setAlarm(r.t0+BATAS);this.semua({t:'mulai',ms:HITUNG,rute:r.rute,slot})}
