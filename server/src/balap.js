@@ -1,9 +1,9 @@
-/* Ruang balapan Ojol Rush: 2 sampai 4 pemain, satu kode 5 huruf.
+/* Ruang balapan Ojol Rush: 2 sampai 10 pemain, satu kode 5 huruf.
    Server memegang giliran (lobi, hitung mundur, jalan), urutan titik cek, dan waktu selesai; gerak motor hanya diteruskan.
    Pesan klien: halo, siap, rute, mulai, g (gerak), cp (titik cek), fin. */
 import {DurableObject} from 'cloudflare:workers';
 import {namaAman} from './saring.js';
-const MAKS=4,NRUTE=6,HITUNG=4000,JEDA_CP=1200,TUNGGU=90e3,BATAS=15*60e3;
+const MAKS=10,NRUTE=6,HITUNG=4000,JEDA_CP=1200,TUNGGU=90e3,BATAS=15*60e3;
 const J=JSON.stringify,angka=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.max(a,Math.min(b,v)):0},bulat=(v,m)=>{v=v|0;return v>=0&&v<=m?v:0};
 export class Balap extends DurableObject{
   constructor(ctx,env){super(ctx,env);ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('p','q'));this.laju=new Map();ctx.blockConcurrencyWhile(async()=>{this.r=await ctx.storage.get('r')||{st:0,rute:0,t0:0,ncp:0}})}
