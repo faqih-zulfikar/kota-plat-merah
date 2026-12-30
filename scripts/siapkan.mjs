@@ -1,8 +1,12 @@
-// Menyalin Ojol Rush versi terbaru ke dalam kota. Jalankan: node scripts/siapkan.mjs
-import {cpSync,mkdirSync} from 'node:fs';
+// Menyalin Ojol Rush versi terbaru ke dalam kota. Jalankan: node scripts/siapkan.mjs [versi]
+// Tanpa nomor versi, angka terakhir naik satu. Tanggal dan jam pembaruan dicap otomatis (WIB).
+import {cpSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const akar=join(dirname(fileURLToPath(import.meta.url)),'..'),asal=join(akar,'..','18. Ojol Rush'),tuju=join(akar,'ojol-rush');
+const fv=join(asal,'js','versi.js'),lama=readFileSync(fv,'utf8'),n=process.argv[2]||lama.match(/n:'([^']+)'/)[1].replace(/\d+$/,a=>+a+1);
+const kini=new Date(),z={timeZone:'Asia/Jakarta'},t=kini.toLocaleDateString('id-ID',{...z,day:'numeric',month:'long',year:'numeric'})+', '+kini.toLocaleTimeString('id-ID',{...z,hour:'2-digit',minute:'2-digit'}).replace(':','.')+' WIB';
+writeFileSync(fv,lama.replace(/window\.VERSI=.*/,()=>`window.VERSI={n:'${n}',t:'${t}'};`));
 mkdirSync(tuju,{recursive:true});
 for(const n of['index.html','index-2d.html','kota.html','KREDIT.txt','js','aset'])cpSync(join(asal,n),join(tuju,n),{recursive:true});
-console.log('ojol-rush diperbarui');
+console.log('ojol-rush diperbarui, versi',n,t);

@@ -1,11 +1,12 @@
 /* Daftar orderan mode jelajah. Tambah orderan baru cukup di berkas ini.
    jenis  : penumpang, makanan, atau paket. rapuh:1 membuat paket mudah rusak. gaya:1 berarti penumpangnya justru minta atraksi.
    titik  : urutan perhentian, [tulisan di layar, kunci tempat di TEMPAT_MISI, tulisan tombol E]. Titik pertama adalah penjemputan.
+   cuaca:'hujan' memaksa hujan, sibuk:1 membuat jalan padat, jam: menit sejak tengah malam saat orderan mulai.
    longgar: pengali batas waktu (1 = biasa, di bawah 1 = mepet).
    obrolan: [bagian perjalanan 0 sampai 1, pengirim, pesan]. */
 window.TEMPAT_MISI={ // [x, z] meter dunia; dicarikan tepi jalan terdekat, kecuali yang bertanda 1
  gbk:[369,-445.6,1],kemenkeu:[2575,-3636,1],sarinah:[1621,-2496],hi:[1570,-1940],monas:[1640,-3240],gambir:[2059,-3261],istiqlal:[2212,-3734],katedral:[2388,-3705],banteng:[2319,-3440],
- dukuh:[1546,-1505],sahid:[1392,-986],bursa:[643,-123],plasa:[-70,-53],sency:[-104,114],kokas:[2857,-42],abang:[1029,-2530],cp:[-371,-3301],pelni:[294,-2191],dpr:[228,-1205],istora:[148,-295]};
+ dukuh:[1546,-1505],sahid:[1392,-986],bursa:[643,-123],plasa:[-70,-53],sency:[-104,114],kokas:[2857,-42],abang:[1029,-2530],cp:[-371,-3301],pelni:[294,-2191],dpr:[228,-1205],istora:[148,-295],shangri:[1301,-1444]};
 window.MISI_KOTA=[
 {id:'map-merah',jenis:'paket',barang:'map',n:'Map Merah Tertinggal',titik:[['Bangku cadangan GBK','gbk','Ambil map'],['Gerbang Kompleks Kemenkeu','kemenkeu','Serahkan map']],
  isi:'Mbak Rini jogging subuh di GBK, map merah bahan rapatnya ketinggalan di bangku cadangan. Rapat sebentar lagi mulai dan yang bawa map cuma dia.',
@@ -46,5 +47,21 @@ window.MISI_KOTA=[
 {id:'toa-upacara',jenis:'paket',n:'Toa Upacara',titik:[['Gudang acara, Central Park','cp','Ambil toa'],['Medan Merdeka Barat, Monas','monas','Serahkan toa']],
  isi:'Upacara mulai sebentar lagi dan pengeras suaranya cuma bisa menyiarkan radio dangdut. Antarkan toa cadangan ke Monas.',
  obrolan:[[0,'Panitia','Toanya jangan dites di jalan ya, Pak. Yang kemarin bikin satu lampu merah hormat semua.'],[.4,'Panitia','Pembina upacara sudah pidato tanpa mik. Barisan belakang mulai mengarang sendiri isinya.'],[.8,'Panitia','Barisan belakang sudah tepuk tangan. Pidatonya belum selesai.']],
- sampai:['Upacara terdengar sampai belakang','Panitia: "Akhirnya, Pak! Sekarang tinggal cari tombol matikannya."'],telat:['Upacaranya selesai tanpa suara','Panitia: "Katanya upacara paling khidmat tahun ini, Pak."']}
+ sampai:['Upacara terdengar sampai belakang','Panitia: "Akhirnya, Pak! Sekarang tinggal cari tombol matikannya."'],telat:['Upacaranya selesai tanpa suara','Panitia: "Katanya upacara paling khidmat tahun ini, Pak."']},
+{id:'hujan-dinas',jenis:'paket',rapuh:1,cuaca:'hujan',n:'Laptop di Tengah Hujan',titik:[['Shangri-La, ruang rapat','shangri','Ambil laptop'],['Gerbang Kompleks Kemenkeu','kemenkeu','Serahkan laptop']],longgar:1.3,
+ isi:'Laptop berisi satu-satunya salinan laporan tahunan tertinggal di hotel. Sekarang hujan deras. Katanya sudah dicadangkan, di laptop yang sama.',
+ obrolan:[[0,'Pak Joko','Hujannya deras ya, Pak? Di sini cerah. Oh, ini saya lihat wallpaper.'],[.3,'Pak Joko','Jangan miring-miring. Nama filenya "final_banget_fix_3". Kalau hilang, saya ikut hilang.'],[.7,'Pak Joko','Kalau bapak basah tidak apa-apa. Eh, maksud saya, semangat, Pak.']],
+ sampai:['Laporan tahunan tetap kering','Pak Joko: "Selamat! Bapak saya masukkan ke ucapan terima kasih. Halaman terakhir."'],telat:['Kering, tapi tenggatnya sudah lewat','Pak Joko: "Kita minta perpanjangan. Alasannya: cuaca. Akhirnya ada alasan yang benar."']},
+{id:'absen-pagi',jenis:'penumpang',orang:'w2',baju:'kuning',sibuk:1,jam:420,n:'Absen Sidik Jari',titik:[['Dukuh Atas, turun kereta','dukuh','Naikkan penumpang'],['Gerbang Kompleks Kemenkeu','kemenkeu','Turunkan penumpang']],longgar:1,
+ isi:'Jam tujuh pagi, jam paling sibuk. Rian harus menempelkan jari sebelum mesin absen berubah warna. Jarinya sudah dilap dari rumah.',
+ obrolan:[[0,'Rian','Telat semenit potong tunjangan, Pak. Datang subuh nggak ditambah. Saya sudah tanya.'],[.35,'Rian','Teman saya bilang mesinnya error. Terus dia bilang bercanda. Sekarang saya nggak punya teman.'],[.75,'Rian','Kalau jarinya basah nggak kebaca, Pak. Saya angkat dari tadi, bukan mau tanya.']],
+ sampai:['Bunyi "terima kasih" terdengar','Rian: "Kebaca, Pak! Sekarang saya bisa sarapan sampai jam sepuluh."'],telat:['Mesin absen sudah merah','Rian: "Alasannya macet. Kolomnya sudah ada di formulir, tinggal centang."']},
+{id:'sate-ronda',jenis:'makanan',jam:1230,n:'Sate Piket Malam',titik:[['Sate Bang Jali, Tanah Abang','abang','Ambil sate'],['Pos jaga Monas','monas','Serahkan sate']],longgar:1.1,
+ isi:'Pak Ujang piket malam sendirian. Pesan sate empat puluh tusuk karena takut dibilang makan sendirian.',
+ obrolan:[[0,'Pak Ujang','Pak, lewat jalan yang terang ya. Bukan buat Bapak, buat satenya.'],[.5,'Pak Ujang','Tadi ada suara dari ruang arsip. Saya jawab "besok saja". Diam lagi.'],[.85,'Pak Ujang','Saya di pos. Yang melambai itu saya. Yang di belakang saya bukan siapa-siapa, kan?']],
+ sampai:['Piketnya jadi ramai','Pak Ujang: "Ayo makan, Pak. Tusuknya jangan dibuang, buat laporan."'],telat:['Satenya dingin, malamnya juga','Pak Ujang: "Nggak apa-apa, Pak. Yang penting ada yang datang."']},
+{id:'undangan-sore',jenis:'paket',barang:'map',sibuk:1,jam:1010,n:'Undangan Rapat Kemarin',titik:[['Gerbang Kompleks Kemenkeu','kemenkeu','Ambil undangan'],['Sarinah, lantai kantor','sarinah','Serahkan undangan'],['Grand Sahid','sahid','Serahkan undangan'],['Istora','istora','Serahkan undangan']],longgar:1.25,aksi:'Undangan',
+ isi:'Tiga undangan harus sampai hari ini lewat jalanan jam pulang kantor. Rapatnya kemarin, tapi undangannya tetap wajib ada tanda terimanya.',
+ obrolan:[[0,'Mbak Sari','Kalau ditanya kenapa telat, jawab "menunggu disposisi", ya Pak.'],[.4,'Mbak Sari','Yang penting tanda terimanya, Pak. Isinya memang jarang dibaca.'],[.8,'Mbak Sari','Oh iya, notulennya sudah jadi duluan. Bapak tercatat hadir.']],
+ sampai:['Semua undangan tersampaikan','Mbak Sari: "Lengkap! Sekarang rapatnya sah pernah terjadi."'],telat:['Sampai, tapi kantornya sudah gelap','Mbak Sari: "Selipkan di bawah pintu saja, Pak. Biasanya juga begitu."']}
 ];

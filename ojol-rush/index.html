@@ -57,6 +57,8 @@ button:hover:not(:disabled){filter:brightness(1.12)}button:focus-visible{outline
     <p class="keys ketik">Motor jalan otomatis. Panah kiri dan kanan untuk belok, panah bawah rem, Z dan X menendang, Spasi minum kopi.</p>
     <p class="keys sentuh">Motor jalan otomatis. Belok dengan jempol kiri; rem, tendang, dan kopi di jempol kanan.</p>
     <p class="note">Game fiksi dan satir. Nama driver, resto, dan aplikasi rekaan. <a href="kota.html"><b>Mode jelajah kota (baru)</b></a> · <a href="KREDIT.txt" target="_blank">Kredit aset</a> · <a href="index-2d.html">Versi ringan 2D</a></p>
+    <p class="note" id="ver"></p>
+    <script src="js/versi.js"></script><script>if(window.VERSI)document.getElementById("ver").textContent="Versi "+VERSI.n+", diperbarui "+VERSI.t</script>
   </div></div>
   <div class="ov" id="res" hidden><div class="card"><div class="stars" id="rStars"></div><h2 id="rTitle"></h2><p id="rSub"></p><div class="grid" id="rGrid"></div><div class="aksi"><button id="rBack">Ke daftar orderan</button><button class="alt" id="rAgain">Ulangi</button></div></div></div>
   <div class="ov" id="pz" hidden><div class="card" style="max-width:360px"><h2>Ngopi sebentar</h2><p>Aplikasi dijeda. Customer masih menunggu.</p><div class="aksi"><button id="resume">Lanjut narik</button><button class="alt" id="quit">Batalkan orderan</button></div></div></div>
@@ -148,7 +150,7 @@ function loop(ts){const ms=ts-last,dt=Math.min(.05,ms/1000||0);last=ts;langkah(d
 /* ---------- memuat ---------- */
 const lapor=(p,t)=>{$('bar').style.width=p*100+'%';if(t)$('mt').textContent=t},skrip=u=>new Promise((o,x)=>{const s=document.createElement('script');s.src=u;s.onload=o;s.onerror=()=>x(Error('berkas '+u+' gagal dimuat'));document.head.append(s)});
 const gagal=e=>{console.error(e);$('mt').innerHTML='Versi 3D tidak bisa dibuka di perangkat ini.<br><a href="index-2d.html">Main versi ringan 2D</a>';$('bar').parentNode.hidden=true};
-(async()=>{let n=0;const L=['js/three.min.js','aset/langit.js','aset/gedung.js','aset/jalan.js','aset/orang.js','js/benda.js','js/kemenkeu.js','js/dunia.js'];await Promise.all(L.map(u=>skrip(u).then(()=>lapor(++n/L.length*.6))));D=DUNIA(cv);size();await D.siap((p,t)=>lapor(.6+p*.4,t));menu();lukis(.016);$('muat').hidden=true;if(UJI)window.OJOL={get S(){return S},D,ROUTES,store,start,update,langkah,lukis,menu,keys,setPause,ukur:size,get run(){return run}};else requestAnimationFrame(loop)})().catch(gagal);
+(async()=>{let n=0;const L=['js/three.min.js','aset/langit.js','aset/gedung.js','aset/jalan.js','aset/orang.js','js/benda.js','js/mobil.js','js/kemenkeu.js','js/dunia.js'];await Promise.all(L.map(u=>skrip(u).then(()=>lapor(++n/L.length*.6))));D=DUNIA(cv);size();await D.siap((p,t)=>lapor(.6+p*.4,t));menu();lukis(.016);$('muat').hidden=true;if(UJI)window.OJOL={get S(){return S},D,ROUTES,store,start,update,langkah,lukis,menu,keys,setPause,ukur:size,get run(){return run}};else requestAnimationFrame(loop)})().catch(gagal);
 }
 </script>
 </body>
