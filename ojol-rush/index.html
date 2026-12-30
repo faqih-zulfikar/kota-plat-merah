@@ -153,5 +153,8 @@ const gagal=e=>{console.error(e);$('mt').innerHTML='Versi 3D tidak bisa dibuka d
 (async()=>{let n=0;const L=['js/three.min.js','aset/langit.js','aset/gedung.js','aset/jalan.js','aset/orang.js','js/benda.js','js/mobil.js','js/kemenkeu.js','js/dunia.js'];await Promise.all(L.map(u=>skrip(u).then(()=>lapor(++n/L.length*.6))));D=DUNIA(cv);size();await D.siap((p,t)=>lapor(.6+p*.4,t));menu();lukis(.016);$('muat').hidden=true;if(UJI)window.OJOL={get S(){return S},D,ROUTES,store,start,update,langkah,lukis,menu,keys,setPause,ukur:size,get run(){return run}};else requestAnimationFrame(loop)})().catch(gagal);
 }
 </script>
+<!-- KONTROL: ditulis oleh scripts/kontrol.mjs di folder 18 -->
+<script src="js/kontrol.js"></script><script>KONTROL({"id":"ojol-klasik","judul":"Kontrol Ojol Rush","warna":"#3ddc84","tab":[{"n":"Balapan klasik","k":[["gerak","A:Kiri D:Kanan Kiri:Kiri Kanan:Kanan","Belok, gas jalan otomatis"],["gerak","S:Rem Bawah:Rem","Rem"],["aksi","Z:Tendang Q:Tendang","Tendang ke kiri"],["aksi","X:Tendang E:Tendang","Tendang ke kanan"],["khusus","Spasi:Minum_kopi_(turbo)","Turbo"],["lain","Esc:Jeda P:Jeda","Jeda"]]}],"tombol":[{"ke":"#menu .card","kelas":"alt","sebelum":".note"},{"ke":"#pz .aksi","kelas":"alt"}]})</script>
+<!-- /KONTROL -->
 </body>
 </html>
