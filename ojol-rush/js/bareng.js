@@ -28,7 +28,7 @@ function pesan(m){
   if(m.t==='isi'){const lama=N.main;Object.assign(N,{id:m.id,nm:m.nm,kode:m.kode,slot:m.slot,st:1,main:true,ulang:0,j0:kini()-m.jam*1000});dLama=tnLama='';clearInterval(siar);siar=setInterval(kabarkan,KIRIM*1000);if(lama)J.kata('Tersambung lagi','#7cf29a');else{$('bareng').hidden=true;J.mulai();pasangAdu();sebar();J.selaras(jam(),true);J.besar('JELAJAH BERSAMA','Kode ruang '+N.kode,3);/* pembuat ruang langsung melihat tautannya */if(N.pembuat)buka(true)}tombol()}
   else if(m.t==='ruang'){for(const q of m.orang){if(q.i===N.id)continue;let o=N.L.find(o=>o.i===q.i);if(!o){o={i:q.i,nm:q.nm,s:q.s,w:WARNA[q.s%WARNA.length],d:null,v:0};o.c=D.WL(o.w);N.L.push(o);if(N.lihat)J.kata(q.nm+' bergabung','#7cf29a')}o.tn=q.tn||null}N.lihat=true;tombol();tampil()}
   else if(m.t==='g'){const o=N.L.find(o=>o.i===m.i);if(o&&Array.isArray(m.d)){if(m.m)RK.terimaLawan(o.i,o.nm,m.m);else RK.hapusAsing(o.i);if(o.d&&o.d[15]!==m.d[15])o.x=undefined;o.d=m.d;o.t=kini()}}
-  else if(m.t==='gebuk'){if(Array.isArray(m.d))RK.kenaTeman(+m.n||0,m.d[0],m.d[1],m.b)}
+  else if(m.t==='gebuk'){if(Array.isArray(m.d))RK.kenaTeman(+m.n||0,m.d[0],m.d[1],m.b,m.u)}
   else if(m.t==='tanda'){const o=N.L.find(o=>o.i===m.i);if(o){o.tn=m.tn;if(m.tn)J.kata(o.nm+' menandai tujuan di peta','#fff');tampil()}}
   else if(m.t==='sapa'){const o=m.i===N.id?N:N.L.find(o=>o.i===m.i);if(o&&SAPA[m.n]){o.sapa=SAPA[m.n];o.sapaT=kini()+6000;if(o!==N)J.kata(o.nm+': '+SAPA[m.n],'#fff');J.nada(880,.08,'triangle',.05)}}
   else if(m.t==='pukul'){const o=N.L.find(o=>o.i===m.i);if(!o)return;if(!m.k){if(m.j<2)o.sm={j:m.j,s:m.s,t:0,baru:1}}else if(m.k===N.id)terkena(o,m)}
@@ -89,7 +89,7 @@ const robotDekat=()=>{const S=J.S;let b=null,s=260;for(const o of N.L)if(bisa(o)
 const pasangAdu=()=>AD.atur(()=>N.L.filter(o=>bisa(o)&&o.d[0]<2&&o.tampak&&!(o.d[13]&2)),(o,m,ax,az)=>kirim({t:'pukul',j:m.j,s:m.s,k:o.i,d:[ax,az]}),(j,s)=>kirim({t:'pukul',j,s}));
 /* sebelum gambar: matikan yang tidak ada orangnya */
 function lukis(dt){const S=J.S;if(!N.main||!S||S.balap)return;langkah(dt,S);RK.lukisAsing(dt)}
-const gebuk=(k,n,x,z,b)=>kirim({t:'gebuk',k,n,d:[+x.toFixed(2),+z.toFixed(2)],b});
+const gebuk=(k,n,x,z,b,u)=>kirim({t:'gebuk',k,u,n,d:[+x.toFixed(2),+z.toFixed(2)],b});
 /* ---------- papan informasi ---------- */
 const pv=V();function gelembung(H_,x,y,t,w){const{cx,F,kt,tl}=H_;F(700,17);const l=cx.measureText(t).width+18;kt(x-l/2,y-20,l,27,w,7);tl(t,x,y-1,'#fff','center')}
 function hud(H_){if(!N.main)return;hudMonster(H_);const{cx,W,H,kc,F,kt,tl}=H_,S=J.S,t=kini(),pk=[];if(N.sapaT>t)gelembung(H_,W/2,H*(kc?.3:.36),N.sapa,'#17a35ae0');
