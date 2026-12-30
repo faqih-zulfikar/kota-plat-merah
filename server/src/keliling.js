@@ -1,12 +1,13 @@
 /* Ruang jelajah bersama Ojol Rush: sampai 10 pemain, satu kode 5 huruf, boleh masuk dan keluar kapan saja.
    Server menyimpan daftar orang, tanda tujuan tiap orang, dan jam ruang; gerak hanya diteruskan.
-   Pesan klien: halo, g (gerak), tanda (tujuan di peta), sapa (nomor kalimat siap pakai). */
+   Pesan klien: halo, g (gerak), tanda (tujuan di peta), sapa (nomor kalimat siap pakai), pukul. */
 import {DurableObject} from 'cloudflare:workers';
 import {namaAman} from './saring.js';
+import {pukulan,jauh} from './pukulan.js';
 const MAKS=10,NSAPA=8,NG=21,DIAM=9e4;
 const J=JSON.stringify,angka=(v,m=5000)=>{v=+v;return Number.isFinite(v)?Math.max(-m,Math.min(m,v)):0};
 export class Keliling extends DurableObject{
-  constructor(ctx,env){super(ctx,env);ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('p','q'));this.laju=new Map();ctx.blockConcurrencyWhile(async()=>{this.t0=await ctx.storage.get('t0')||0})}
+  constructor(ctx,env){super(ctx,env);ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('p','q'));this.laju=new Map();this.pos=new Map();ctx.blockConcurrencyWhile(async()=>{this.t0=await ctx.storage.get('t0')||0})}
   soket(){return this.ctx.getWebSockets().filter(w=>w.readyState===1&&!w.deserializeAttachment().pergi).sort((a,b)=>a.deserializeAttachment().t0-b.deserializeAttachment().t0)}
   pemain(){return this.soket().filter(w=>w.deserializeAttachment().id)}
   jatah(id,j,isi,kap){const k=id+j,t=Date.now(),q=this.laju.get(k)||{n:kap,t};q.n=Math.min(kap,q.n+(t-q.t)/1000*isi);q.t=t;const ok=q.n>=1;if(ok)q.n--;this.laju.set(k,q);return ok}
@@ -22,10 +23,11 @@ export class Keliling extends DurableObject{
     let m;try{m=JSON.parse(isi)}catch{return}if(!m||typeof m!=='object')return;const kini=Date.now();
     if(m.t==='halo'){if(a.id)return;const pakai=new Set(this.pemain().map(w=>w.deserializeAttachment().slot));let s=0;while(pakai.has(s))s++;a.id=crypto.randomUUID().slice(0,8);a.nm=namaAman(m.nm);a.slot=s;a.tk=kini;ws.serializeAttachment(a);ws.send(J({t:'isi',id:a.id,nm:a.nm,kode:a.kode,slot:s,jam:(kini-this.t0)/1000}));this.kabar();return}
     if(!a.id)return;
-    if(m.t==='g'){if(!Array.isArray(m.d)||m.d.length!==NG)return;if(kini-(a.tk||0)>5000){a.tk=kini;ws.serializeAttachment(a)}/* warna mobil (kolom 14) butuh angka besar, sisanya dalam batas peta */this.semua({t:'g',i:a.id,d:m.d.map((v,i)=>i===14?Math.round(angka(v,16777215)):+angka(v).toFixed(3))},ws)}
+    if(m.t==='g'){if(!Array.isArray(m.d)||m.d.length!==NG)return;if(kini-(a.tk||0)>5000){a.tk=kini;ws.serializeAttachment(a)}this.pos.set(a.id,[angka(m.d[1]),angka(m.d[2]),angka(m.d[3]),(m.d[13]|0)&64,m.d[0]|0]);/* warna mobil (kolom 14) butuh angka besar, sisanya dalam batas peta */this.semua({t:'g',i:a.id,d:m.d.map((v,i)=>i===14?Math.round(angka(v,16777215)):+angka(v).toFixed(3))},ws)}
+    else if(m.t==='pukul'){const q=pukulan(m,9);if(!q||!this.jatah(a.id,'k',4,8))return;if(!q.k)return this.semua({t:'pukul',i:a.id,...q},ws);const w=this.pemain().find(w=>w.deserializeAttachment().id===q.k),A=this.pos.get(a.id),B=this.pos.get(q.k);/* jurus robot hanya dari robot; yang memakai mode damai (64) tidak bisa memukul atau dipukul */if(!w||w===ws||!A||!B||A[3]||B[3]||q.j>6&&A[4]!==3||jauh(A,B)>(q.j===9?330:q.j>6?60:9))return;try{w.send(J({t:'pukul',i:a.id,...q}))}catch{}}
     else if(m.t==='tanda'){if(!this.jatah(a.id,'t',1,4))return;if(Number.isFinite(m.x)&&Number.isFinite(m.z))a.tn=[Math.round(angka(m.x)),Math.round(angka(m.z))];else delete a.tn;ws.serializeAttachment(a);this.semua({t:'tanda',i:a.id,tn:a.tn||null},ws)}
     else if(m.t==='sapa'){if(!Number.isInteger(m.n)||m.n<0||m.n>=NSAPA||!this.jatah(a.id,'s',.5,3))return;this.semua({t:'sapa',i:a.id,n:m.n})}}
-  async pergi(ws){const a=ws.deserializeAttachment();if(!a||a.pergi)return;a.pergi=1;ws.serializeAttachment(a);if(!a.id)return;for(const k of['m','s','t'])this.laju.delete(a.id+k);this.semua({t:'keluar',i:a.id,nm:a.nm});if(!this.pemain().length){this.t0=0;await this.ctx.storage.deleteAll();return}this.kabar()}
+  async pergi(ws){const a=ws.deserializeAttachment();if(!a||a.pergi)return;a.pergi=1;ws.serializeAttachment(a);if(!a.id)return;for(const k of['m','s','t','k'])this.laju.delete(a.id+k);this.pos.delete(a.id);this.semua({t:'keluar',i:a.id,nm:a.nm});if(!this.pemain().length){this.t0=0;await this.ctx.storage.deleteAll();return}this.kabar()}
   async webSocketClose(ws,kode){await this.pergi(ws);try{ws.close(kode===1005||kode===1006?1000:kode)}catch{}}
   async webSocketError(ws){await this.pergi(ws)}
 }
