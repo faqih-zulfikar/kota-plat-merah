@@ -33,7 +33,7 @@ const UTAMA=[
  ['Jl. Sultan Agung','k',[[453,470],[524,485],[618,509],[690,531],[750,537]]],
  ['Jl. Menteng Raya','k',[[549,193],[578,226],[592,300],[603,360],[642,402]]],
  ['Jl. Proklamasi','k',[[642,402],[664,450],[690,531]]],
- ['Jl. Kramat Raya','k',[[641,-4],[641,69.1],[650,130],[673,200],[700,290],[711,392]]],
+ ['Jl. Kramat Raya','k',[[641,-4],[641,69.1],[653,73],[656.5,82],[656,112],[650,130],[673,200],[700,290],[711,392]]],
  ['Jl. Matraman Raya','k',[[711,392],[733,470],[750,537],[760,600],[779,655]]],
  ['Jl. Ir. H. Juanda','k',[[455,40],[552,37],[641,30]]],
  ['Jl. Kyai Tapa','k',[[73,55],[150,58],[240,60],[335,32],[455,40]]],
@@ -70,7 +70,7 @@ const KALI=[['Banjir Kanal Barat',13,[[205,-4],[245,62],[283,110],[318,190],[320
 const kotakPx=(a,b,c,d)=>[...W(a,b),...W(c,d)];
 const TAMAN=[['Monumen Nasional',kotakPx(465.5,89,545,188.5)],['Lapangan Banteng',kotakPx(564,75.5,614,117)],['Taman GBK',[...GBK,205]],['Taman Suropati',[...W(575,378),52]],['Taman Menteng',kotakPx(528,304,546,326)],['Hutan Kota',kotakPx(214,556,234,592)],['Taman Semanggi',[...SMG,212]],['Taman Waduk Setiabudi',kotakPx(478,492,508,512)],['Taman Barat',kotakPx(120,185,146,214)],['Taman Benhil',kotakPx(334,446,366,476)]];
 /* kawasan tanpa jalan kecil dan tanpa gedung umum (diisi bangunan khusus) */
-const KOSONG=[...TAMAN.map(t=>t[1]),[...HI,60],[...SNY,60],[SMG[0],SMG[1],330],kotakPx(622,73,681,121),kotakPx(553,40,588,66),kotakPx(592,38,612,66),kotakPx(166,676,179,708),kotakPx(436,340,453,372),[...GBK,330]];
+const KOSONG=[...TAMAN.map(t=>t[1]),[...HI,60],[...SNY,60],[SMG[0],SMG[1],330],kotakPx(622,73,651,121),kotakPx(553,40,588,66),kotakPx(592,38,612,66),kotakPx(166,676,179,708),kotakPx(436,340,453,372),[...GBK,330]];
 const dalam=(b,x,z,q=0)=>b.length===3?(x-b[0])**2+(z-b[1])**2<(b[2]+q)**2:x>b[0]-q&&x<b[2]+q&&z>b[1]-q&&z<b[3]+q;
 let bibit=20261;const acak=()=>(bibit=(bibit*16807)%2147483647)/2147483647;
 /* ---- garis ---- */
@@ -138,7 +138,7 @@ function bangun(){bibit=20261;
   for(const s of simpul){if(!s.sambung&&!s.gabung)continue;const L=s.r.filter(q=>R[q[0]].k!=='r');if(L.length!==2)continue;const[A,B]=L.map(([i,u])=>({r:R[i],u,k:u?R[i].P.length-1:0})),ta=A.r.T[A.k],tb=B.r.T[B.k],g=A.u===B.u?-1:1,x=ta[0]+tb[0]*g,z=ta[1]+tb[1]*g,l=Math.hypot(x,z)||1;A.r.T[A.k]=[x/l,z/l];B.r.T[B.k]=[x/l*g,z/l*g]}
   const pada=(r,d,lat=0,o={})=>{const s=r.s;let a=0,b=s.length-2;while(a<b){const m=(a+b+1)>>1;if(s[m]<=d)a=m;else b=m-1}const p=r.P[a],q=r.P[a+1],l=s[a+1]-s[a]||1,t=jepit((d-s[a])/l,0,1),T0=r.T[a],T1=r.T[a+1];let dx=T0[0]+(T1[0]-T0[0])*t,dz=T0[1]+(T1[1]-T0[1])*t;const e=Math.hypot(dx,dz)||1;dx/=e;dz/=e;o.x=p[0]+(q[0]-p[0])*t-dz*lat;o.z=p[1]+(q[1]-p[1])*t+dx*lat;o.dx=dx;o.dz=dz;o.y=r.y?r.y[a]+(r.y[a+1]-r.y[a])*t:0;return o};
   /* rute tercepat (A*) dari posisi ke tujuan; hasil: titik-titik dan jaraknya */
-  function rute(ax,az,bx,bz,arahKu){const A=dekat(ax,az,500,r=>r.k!=='g'),B=dekat(bx,bz,500,r=>r.k!=='g');if(!A||!B)return null;const laju={a:1,k:.84,l:.55,g:.3,r:.8,p:.6};const biaya=(r,d)=>d/laju[r.k];if(A.r===B.r){const o=[[A.x,A.z]];const a=Math.min(A.d,B.d),b=Math.max(A.d,B.d),m=[];r_(A.r,a,b,m);if(A.d>B.d)m.reverse();return selesai([...o,...m,[B.x,B.z]],[A.r])}
+  function rute(ax,az,bx,bz,arahKu){const A=dekat(ax,az,500,r=>r.k!=='g'),B=dekat(bx,bz,500,r=>r.k!=='g');if(!A||!B)return null;const laju={a:1,k:.84,l:.55,g:.3,r:.8,p:.6};const biaya=(r,d)=>d/laju[r.k]*(r.tutup?25:1);if(A.r===B.r){const o=[[A.x,A.z]];const a=Math.min(A.d,B.d),b=Math.max(A.d,B.d),m=[];r_(A.r,a,b,m);if(A.d>B.d)m.reverse();return selesai([...o,...m,[B.x,B.z]],[A.r])}
     const g=new Float64Array(simpul.length).fill(1e18),dr=new Int32Array(simpul.length).fill(-1),vs=new Uint8Array(simpul.length),H=[],h=i=>Math.hypot(simpul[i].x-bx,simpul[i].z-bz),dorong=(i,c,q)=>{if(c>=g[i])return;g[i]=c;dr[i]=q;H.push([c+h(i),i]);let k=H.length-1;while(k){const p=(k-1)>>1;if(H[p][0]<=H[k][0])break;[H[p],H[k]]=[H[k],H[p]];k=p}},ambil=()=>{const t=H[0],l=H.pop();if(H.length){H[0]=l;let k=0;for(;;){let c=2*k+1;if(c>=H.length)break;if(c+1<H.length&&H[c+1][0]<H[c][0])c++;if(H[c][0]>=H[k][0])break;[H[c],H[k]]=[H[k],H[c]];k=c}}return t};
     let p0=0,p1=0;if(arahKu){const s=A.r,q=pada(s,A.d);const c=q.dx*arahKu[0]+q.dz*arahKu[1];if(c>.3)p0=140;else if(c<-.3)p1=140}dorong(A.r.a,biaya(A.r,A.d)+p0,-1);dorong(A.r.b,biaya(A.r,A.r.L-A.d)+p1,-1);let akhir=-1,best=1e18;while(H.length){const[f,i]=ambil();if(vs[i])continue;vs[i]=1;if(f>best)break;if(i===B.r.a){const c=g[i]+biaya(B.r,B.d);if(c<best){best=c;akhir=0}}if(i===B.r.b){const c=g[i]+biaya(B.r,B.r.L-B.d);if(c<best){best=c;akhir=1}}for(const[e,u]of simpul[i].r){const r=R[e];if(r.k==='g')continue;dorong(u?r.a:r.b,g[i]+biaya(r,r.L)+(simpul[i].lampu?25:0),e)}}
     if(akhir<0)return null;const jl=[],rs=[B.r];let i=akhir?B.r.b:B.r.a;const ek=[];r_(B.r,akhir?B.d:0,akhir?B.r.L:B.d,ek);if(!akhir)ek.reverse();/* dari tujuan mundur */const o=[[B.x,B.z],...ek];while(dr[i]>=0){const r=R[dr[i]];rs.push(r);const m=r.P.slice();if(r.a===i)o.push(...m);else o.push(...m.reverse());i=r.a===i?r.b:r.a}const aw=[];r_(A.r,i===A.r.a?0:A.d,i===A.r.a?A.d:A.r.L,aw);if(i!==A.r.a)aw.reverse();o.push(...aw,[A.x,A.z]);rs.push(A.r);return selesai(o.reverse(),rs.reverse())}
