@@ -6,7 +6,7 @@
    obrolan: [bagian perjalanan 0 sampai 1, pengirim, pesan]. */
 window.TEMPAT_MISI={ // [x, z] meter dunia; dicarikan tepi jalan terdekat, kecuali yang bertanda 1
  gbk:[369,-445.6,1],kemenkeu:[2584,-3576],sarinah:[1621,-2496],hi:[1570,-1940],monas:[1606,-3228],gambir:[2107,-3186],istiqlal:[2170,-3486],katedral:[2236,-3684],banteng:[2410,-3528],
- dukuh:[1546,-1505],sahid:[1392,-986],bursa:[643,-123],plasa:[-70,-53],sency:[-104,114],kokas:[2857,-42],abang:[1029,-2530],cp:[-371,-3301],pelni:[294,-2191],dpr:[228,-1205],istora:[148,-295],shangri:[1301,-1444]};
+ dukuh:[1546,-1505],sahid:[1392,-986],bursa:[643,-123],plasa:[-70,-53],sency:[-104,114],kokas:[2857,-42],abang:[1029,-2530],cp:[-371,-3301],pelni:[294,-2191],dpr:[228,-1205],istora:[514,-337],shangri:[1301,-1444]};
 window.MISI_KOTA=[
 {id:'map-merah',jenis:'paket',barang:'map',n:'Map Merah Tertinggal',titik:[['Bangku cadangan GBK','gbk','Ambil map'],['Gerbang Kompleks Kemenkeu','kemenkeu','Serahkan map']],
  isi:'Mbak Rini jogging subuh di GBK, map merah bahan rapatnya ketinggalan di bangku cadangan. Rapat sebentar lagi mulai dan yang bawa map cuma dia.',

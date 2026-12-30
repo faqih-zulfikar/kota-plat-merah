@@ -49,19 +49,20 @@ const UTAMA=[
  ['Jl. Teuku Umar','l',[[487,375],[545,345],[600,340]]]];
 /* kawasan Medan Merdeka sampai Kompleks Kemenkeu memakai sumbu jalan asli (js/gambir.js) */
 const GB=G.GAMBIR||require('./gambir.js');UTAMA.push(...GB.JALAN);
+/* mode Pulang-Pergi: wilayah barat (js/barat.js), hanya ada kalau berkasnya dimuat */const BR=G.BARAT||null;if(BR){for(let i=UTAMA.length-1;i>=0;i--)if(BR.buang.test(UTAMA[i][0]))UTAMA.splice(i,1);UTAMA.push(...BR.JALAN)}
 /* Gelora Bung Karno: jalan lingkar stadion dan empat gerbang */
 const GBK=W(252,628),MONAS=[1871,-3260],SMG=W(355,637),HI=W(459,351),SNY=W(222,724);
-{const L=[];for(let i=0;i<=40;i++){const a=i/40*2*PI;L.push([252+Math.cos(a)*26.5,628+Math.sin(a)*26.5])}UTAMA.push(['Lingkar Stadion GBK','k',L,1],['Pintu Barat GBK','k',[[225.5,628],[185,628]]],['Pintu Utara GBK','k',[[252,601.5],[250,552],[236,512]]],['Pintu Timur GBK','k',[[278.5,628],[300,606],[314,588]]],['Pintu Selatan GBK','k',[[252,654.5],[254,676],[262,693]]],['Lorong Timur GBK','p',[[278.5,628],[260.8,628]]],['Lorong Barat GBK','p',[[225.5,628],[243.2,628]]],['Lorong Utara GBK','p',[[252,601.5],[252,620.9]]],['Lorong Selatan GBK','p',[[252,654.5],[252,635.1]]])}
+{const L=[];for(let i=0;i<=40;i++){const a=i/40*2*PI;L.push([252+Math.cos(a)*26.5,628+Math.sin(a)*26.5])}UTAMA.push(['Lingkar Stadion GBK','k',L,1],['Pintu Barat GBK','k',[[225.5,628],[185,628]]],['Pintu Utara GBK','k',[[252,601.5],[250,552],[236,512]]],['Pintu Timur GBK','k',[[278.5,628],[300,606],[314,588]]],['Pintu Selatan GBK','k',[[252,654.5],[254,676],[262,693]]],['Lorong Timur GBK','p',[[278.5,628],[259.4,628]]],['Lorong Barat GBK','p',[[225.5,628],[244.6,628]]],['Lorong Utara GBK','p',[[252,601.5],[252,618]]],['Lorong Selatan GBK','p',[[252,654.5],[252,638]]])}
 /* bundaran: jalan melingkar, ruas di dalamnya dibuang */
 const BUNDAR=[['Bundaran HI',459,351,42],['Bundaran Senayan',222,724,42],...GB.BUNDAR];for(const[n,x,y,r]of BUNDAR){const L=[];for(let i=0;i<=30;i++){const a=(i+.37)/30*2*PI;L.push([x+Math.cos(a)*r/PX,y+Math.sin(a)*r/PX])}UTAMA.push([n,'k',L,1])}
 /* kanal dan sungai: [setengah lebar, titik] */
-const KALI=[['Banjir Kanal Barat',13,[[205,-4],[245,62],[283,110],[318,190],[320,262],[304,330],[307,382],[330,408],[395,424],[460,437],[545,455],[640,484],[745,512],[779,530]]],['Kali Krukut',6,[[336,745],[330,690],[322,640],[336,600],[340,560],[322,520],[336,470],[352,428],[356,414]]],['Kali Ciliwung Hulu',7,[[752,750],[720,690],[705,620],[728,560],[740,511]]]].concat(GB.KALI);
+const KALI=[['Banjir Kanal Barat',13,[[205,-4],[245,62],[283,110],[318,190],[320,262],[304,330],[307,382],[330,408],[395,424],[460,437],[545,455],[640,484],[745,512],[779,530]]],['Kali Krukut',6,[[336,745],[330,690],[322,640],[336,600],[340,560],[322,520],[336,470],[352,428],[356,414]]],['Kali Ciliwung Hulu',7,[[752,750],[720,690],[705,620],[728,560],[740,511]]]].concat(GB.KALI,BR?BR.KALI:[]);
 /* taman dan kawasan terbuka: [nama, bentuk] ; kotak [x0,z0,x1,z1] atau lingkaran [x,z,r] */
 const kotakPx=(a,b,c,d)=>[...W(a,b),...W(c,d)];
 /* bentuk bebas: {p:[[x,z],...], b:[x0,z0,x1,z1]} */const poli=L=>{const p=L.map(q=>GB.w(...q)),b=[1e9,1e9,-1e9,-1e9];for(const[x,z]of p){b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],z);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],z)}return{p,b}},WIL=poli(GB.DATA.WIL);
-const TAMAN=[['Monumen Nasional',poli(GB.DATA.MONAS)],['Lapangan Banteng',poli(GB.DATA.BANTENG)],['Taman GBK',[...GBK,205]],['Taman Suropati',[...W(575,378),52]],['Taman Menteng',kotakPx(528,304,546,326)],['Hutan Kota',kotakPx(214,556,234,592)],['Taman Semanggi',[...SMG,322]],['Taman Waduk Setiabudi',kotakPx(478,492,508,512)],['Taman Barat',kotakPx(120,185,146,214)],['Taman Benhil',kotakPx(334,446,366,476)]];
+const TAMAN=[['Monumen Nasional',poli(GB.DATA.MONAS)],['Lapangan Banteng',poli(GB.DATA.BANTENG)],['Taman GBK',[...GBK,300]],['Taman Suropati',[...W(575,378),52]],['Taman Menteng',kotakPx(528,304,546,326)],['Hutan Kota',kotakPx(214,556,234,592)],['Taman Semanggi',[...SMG,322]],['Taman Waduk Setiabudi',kotakPx(478,492,508,512)],['Taman Barat',kotakPx(120,185,146,214)],['Taman Benhil',kotakPx(334,446,366,476)]];
 /* kawasan tanpa jalan kecil dan tanpa gedung umum (diisi bangunan khusus) */
-const KOSONG=[...TAMAN.map(t=>t[1]),WIL,[...HI,60],[...SNY,60],[...GB.w(820,815),46],[SMG[0],SMG[1],330],kotakPx(166,676,179,708),kotakPx(436,340,453,372),[...GBK,330]];
+const KOSONG=[...(BR?BR.kosong:[]),...TAMAN.map(t=>t[1]),WIL,[...HI,60],[...SNY,60],[...GB.w(820,815),46],[SMG[0],SMG[1],330],kotakPx(166,676,179,708),kotakPx(436,340,453,372),[...GBK,330]];
 const dalam=(b,x,z,q=0)=>b.p?x>b.b[0]&&x<b.b[2]&&z>b.b[1]&&z<b.b[3]&&dalamPoli(b.p,x,z):b.length===3?(x-b[0])**2+(z-b[1])**2<(b[2]+q)**2:x>b[0]-q&&x<b[2]+q&&z>b[1]-q&&z<b[3]+q;
 const dalamPoli=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>z)!==(P[j][1]>z)&&x<(P[j][0]-P[i][0])*(z-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c};
 let bibit=20261;const acak=()=>(bibit=(bibit*16807)%2147483647)/2147483647;
@@ -72,7 +73,7 @@ const potong=(a,b,c,d)=>{const r=[b[0]-a[0],b[1]-a[1]],s=[d[0]-c[0],d[1]-c[1]],k
 function bangun(){bibit=20261;
   const J=UTAMA.map(([n,k,P,bulat])=>({n,k,P:bulat?P.map(p=>W(...p)):halus(P.map(p=>W(...p))),u:1,bulat})),kali=KALI.map(([n,h,P])=>({n,h,P:halus(P.map(p=>W(...p)),90)}));
   /* ujung jalan ditarik tepat ke jalan lain yang disentuhnya */
-  const tepiX=[W(0,0)[0],W(775,0)[0]],tepiZ=[W(0,0)[1],W(0,745)[1]];
+  const tepiX=[BR?BR.X0:W(0,0)[0],W(775,0)[0]],tepiZ=[W(0,0)[1],W(0,745)[1]];
   J.forEach((j,i)=>{if(!j.bulat)for(const u of[0,j.P.length-1]){const p=j.P[u];if(p[0]<tepiX[0]||p[0]>tepiX[1]||p[1]<tepiZ[0]||p[1]>tepiZ[1])continue;let b=[60];J.forEach((q,k)=>{if(k===i)return;for(let s=0;s<q.P.length-1;s++){const d=dekatSeg(p[0],p[1],q.P[s],q.P[s+1]);if(d[0]<b[0]-.01)b=d}});if(b.length>1)j.P[u]=[b[2],b[3]]}});
   /* ---- jalan kecil dan gang: ditarik tegak lurus dari jalan yang ada sampai bertemu jalan lain ---- */
   const seg=[],SK=120,hs=new Map(),kunci=(x,z)=>Math.floor(x/SK)*4096+Math.floor(z/SK);
@@ -152,6 +153,6 @@ function bangun(){bibit=20261;
     if(akhir<0)return null;const rs=[B.r],ek=[];r_(B.r,masuk?B.d:0,masuk?B.r.L:B.d,ek);if(!masuk)ek.reverse();/* dari tujuan mundur */const o=[[B.x,B.z],...ek];let q=akhir;while(dr[q]>=0){const r=R[q>>1],m=r.P.slice();rs.push(r);o.push(...(q&1?m:m.reverse()));q=dr[q]}const aw=[];r_(A.r,q&1?0:A.d,q&1?A.d:A.r.L,aw);if(!(q&1))aw.reverse();o.push(...aw,[A.x,A.z]);rs.push(A.r);return selesai(o.reverse(),rs.reverse())}
   const r_=(r,d0,d1,o)=>{for(let i=0;i<r.P.length;i++)if(r.s[i]>d0+.5&&r.s[i]<d1-.5)o.push(r.P[i])};
   const selesai=(P,rs)=>{const o=[P[0]];for(const p of P){const l=o[o.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>1.2)o.push(p)}const s=[0];for(let i=1;i<o.length;i++)s.push(s[i-1]+Math.hypot(o[i][0]-o[i-1][0],o[i][1]-o[i-1][1]));return{P:o,s,L:s[s.length-1],r:rs}};
-  return{ruas:R,simpul,kali,TAMAN,KOSONG,KELAS,permukaan,dekat,pada,rute,dalam,dalamPoli,WIL,GB,dekatSeg,W,GBK,MONAS,SMG,HI,SNY,B:[tepiX[0],tepiZ[0]-262/* Gunung Sahari dan Bungur */,tepiX[1],tepiZ[1]],J}}
+  return{ruas:R,simpul,kali,TAMAN,KOSONG,KELAS,permukaan,dekat,pada,rute,dalam,dalamPoli,WIL,GB,dekatSeg,W,GBK,MONAS,SMG,HI,SNY,B:[tepiX[0],tepiZ[0]-262/* Gunung Sahari dan Bungur */,tepiX[1],tepiZ[1]],J,BR}}
 G.PETA={bangun,W,PX};if(typeof module!=='undefined')module.exports=G.PETA;
 })(typeof window!=='undefined'?window:globalThis);

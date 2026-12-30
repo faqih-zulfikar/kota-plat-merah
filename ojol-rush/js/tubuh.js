@@ -74,4 +74,6 @@ class Tubuh{
   for(const[i,a,b,ra,rb]of[[u,A,S,u,u+1],[u+1,S,H,u+1,u+2]]){v3.copy(b).sub(a).normalize();bingkai(m1,v3,n);/* bingkai istirahat */const w=this.K['m'+i]||(()=>{const c=J[rb].clone().sub(J[ra]).normalize(),k=V(0,0,z0);k.addScaledVector(c,-k.dot(c)).normalize();const nn=new T.Vector3().crossVectors(k,c).normalize(),y=new T.Vector3().crossVectors(c,nn);return this.K['m'+i]=new T.Matrix4().makeBasis(c,nn,y).transpose()})();B[i].quaternion.setFromRotationMatrix(m2.multiplyMatrices(m1,w))}}
  /* letak tulang di dunia */titik(n,o=V()){this.I.updateWorldMatrix(true,false);return o.copy(this.T[IX[n]].position).applyMatrix4(this.I.matrixWorld)}
 }
-return{Tubuh,POSE,NM,durasi:{jab:.34,lurus:.42,kait:.54,tendang:.66,lepas:.55},kena:{jab:.12,lurus:.16,kait:.21,tendang:.26,lepas:.2},ayun}};
+/* kerangka tanpa kulit manusia (robot): letak sendi saja */
+function rangka(nama,L){const J=NM.map(n=>V(...L[n])),g=new T.BufferGeometry(),f=(n,k,A)=>g.setAttribute(n,new T.BufferAttribute(new A(3*k),k));f('position',3,Float32Array);f('normal',3,Float32Array);f('uv',2,Float32Array);f('skinIndex',4,Uint8Array);f('skinWeight',4,Float32Array);g.boundingSphere=new T.Sphere(V(0,.9,0),2);GEO[nama]={g,J,inv:J.map(j=>new T.Matrix4().makeTranslation(-j.x,-j.y,-j.z)),lengan:[J[5].distanceTo(J[6]),J[6].distanceTo(J[7])],kaki:[J[11].distanceTo(J[12]),J[12].distanceTo(J[13])]}}
+return{Tubuh,POSE,NM,D0,rangka,I:{N,PG,PR,DR,KR,TK,TN,SK,SN,FK,FN,LK,LN},durasi:{jab:.34,lurus:.42,kait:.54,tendang:.66,lepas:.55},kena:{jab:.12,lurus:.16,kait:.21,tendang:.26,lepas:.2},ayun}};
