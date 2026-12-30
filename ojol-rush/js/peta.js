@@ -4,40 +4,33 @@
 (function(G){'use strict';
 const PX=5.76,X0=186.3,Y0=701.3,W=(px,py)=>[(px-X0)*PX,(py-Y0)*PX],PI=Math.PI,jepit=(v,a,b)=>v<a?a:v>b?b:v;
 /* kelas jalan: h = setengah lebar aspal, t = lebar trotoar, m = setengah median, v = laju lalu lintas m/s, lj = lajur per arah */
-const KELAS={a:{h:13,t:5,m:1.5,v:14,lj:3},k:{h:7,t:3.2,m:0,v:11,lj:2},l:{h:3.7,t:1.3,m:0,v:7.5,lj:1},g:{h:1.9,t:0,m:0,v:0,lj:0},r:{h:4.3,t:0,m:0,v:9,lj:1},p:{h:4.4,t:0,m:0,v:0,lj:0}};
+const KELAS={a:{h:13,t:5,m:1.5,v:14,lj:3},k:{h:7,t:3.2,m:0,v:11,lj:2},l:{h:3.7,t:1.3,m:0,v:7.5,lj:1},g:{h:1.9,t:0,m:0,v:0,lj:0},r:{h:4.3,t:0,m:0,v:9,lj:1},p:{h:4.4,t:0,m:0,v:0,lj:0},
+ /* b: sedang bermedian; s dan t: satu arah (hanya dari titik pertama ke terakhir). Jenis dasarnya di 'd' */b:{h:9.6,t:3.4,m:.8,v:12.5,lj:2,d:'a'},s:{h:6.2,t:2.8,m:0,v:11,lj:2,d:'k',satu:1},t:{h:4.6,t:1.6,m:0,v:10,lj:2,d:'k',satu:1}};
+const GPX=(a,b)=>(G.GAMBIR||require('./gambir.js')).px(a,b);
 const UTAMA=[
  ['Jl. S. Parman','a',[[78,-4],[73,55],[100,115],[145,166],[166,225],[170,298],[178,360],[190,415],[225,470],[262,520]]],
  ['Jl. Gatot Subroto','a',[[262,520],[310,583],[355,637],[425,750]]],
  ['Jl. Jend. Sudirman','a',[[222,724],[262,693],[355,637],[394,602],[421,562],[442,515],[453,470],[456,418]]],
- ['Jl. M.H. Thamrin','a',[[456,418],[459,351],[461,270],[461,193]]],
- ['Jl. Medan Merdeka Barat','a',[[461,193],[461,85],[455,40],[452,-4]]],
- ['Jl. Medan Merdeka Selatan','a',[[461,193],[549,193]]],
- ['Jl. Medan Merdeka Timur','a',[[549,193],[549,77]]],
- ['Jl. Medan Merdeka Utara','a',[[461,85],[549,77]]],
- ['Jl. Dr. Wahidin Raya','a',[[549,77],[588,69.1],[641,69.1]]],
+ ['Jl. M.H. Thamrin','a',[[456,418],[459,351],[461,270],GPX(-476,583)]],
  ['Jl. Pintu Satu Senayan','k',[[222,724],[181,713]]],
  ['Jl. Asia Afrika','a',[[166,742],[181,713],[186,660],[184,610],[190,560],[210,528]]],
  ['Jl. Gerbang Pemuda','k',[[210,528],[250,505]]],
  ['Jl. Palmerah','k',[[62,750],[100,700],[138,640],[152,590],[163,525],[176,490],[212,455],[290,434]]],
  ['Jl. Penjernihan','k',[[290,434],[340,436],[383,446],[453,470]]],
- ['Jl. Abdul Muis','k',[[325,-4],[350,60],[355,120],[358,208],[372,232],[372,284]]],
  ['Jl. K.H. Mas Mansyur','k',[[372,284],[366,330],[370,400],[388,465],[400,530],[408,581]]],
  ['Jl. Prof. Dr. Satrio','k',[[408,581],[426,632],[465,688],[549,704]]],
  ['Jl. Casablanca','k',[[549,704],[660,703],[779,692]]],
  ['Jl. Palmerah Barat','k',[[-4,306],[110,302],[170,298],[250,292],[325,287],[372,284]]],
- ['Jl. K.H. Wahid Hasyim','k',[[372,284],[461,284],[530,290],[592,300]]],
- ['Jl. Kebon Sirih','k',[[358,208],[400,222],[461,226],[578,226]]],
+ ['Jl. K.H. Wahid Hasyim','k',[[372,284],[461,284],[530,290],[606,300]]],
  ['Jl. H.R. Rasuna Said','a',[[511,391],[516,440],[524,485],[543,545],[550,640],[549,750]]],
  ['Jl. Imam Bonjol','k',[[459,351],[487,375],[511,391]]],
  ['Jl. Diponegoro','k',[[511,391],[575,403],[642,402],[711,392]]],
  ['Jl. Sultan Agung','k',[[453,470],[524,485],[618,509],[690,531],[750,537]]],
- ['Jl. Menteng Raya','k',[[549,193],[578,226],[592,300],[603,360],[642,402]]],
  ['Jl. Proklamasi','k',[[642,402],[664,450],[690,531]]],
- ['Jl. Kramat Raya','k',[[641,-4],[641,69.1],[653,73],[656.5,82],[656,112],[650,130],[673,200],[700,290],[711,392]]],
  ['Jl. Matraman Raya','k',[[711,392],[733,470],[750,537],[760,600],[779,655]]],
- ['Jl. Ir. H. Juanda','k',[[455,40],[552,37],[641,30]]],
- ['Jl. Kyai Tapa','k',[[73,55],[150,58],[240,60],[335,32],[455,40]]],
- ['Jl. Tomang Raya','k',[[145,166],[200,148],[245,126],[300,118],[355,120],[461,138]]],
+ ['Jl. Kyai Tapa','k',[[73,55],[150,58],[240,60],[335,32],GPX(-1230,-1175),GPX(-785,-1130)]],
+ ['Jl. Tomang Raya','k',[[145,166],[200,148],[245,126],[300,118],[355,120]]],
+ ['Jl. Cideng','k',[[325,-4],[350,60],[355,120],[358,208]]],
  ['Jl. Arjuna','k',[[-4,186],[80,180],[145,166]]],
  ['Jl. K.S. Tubun','k',[[190,415],[240,330],[266,262],[300,222],[358,208]]],
  ['Jl. Kemanggisan','k',[[-4,424],[60,412],[112,352],[150,262],[166,225]]],
@@ -52,26 +45,25 @@ const UTAMA=[
  ['Jl. Menteng Pulo','k',[[549,604],[610,597],[673,600],[760,600]]],
  ['Jl. Pejompongan','k',[[262,520],[300,480],[322,435]]],
  ['Jl. Bendungan Hilir','k',[[310,583],[345,545],[396,512]]],
- ['Jl. Pejambon','k',[[549,122],[600,124],[650,130]]],
- ['Jl. Kwitang','k',[[578,226],[625,215],[673,200]]],
  ['Jl. Latumeten','k',[[-4,60],[73,55]]],
- ['Jl. Perwira','k',[[549,77],[552,37]]],
- ['Jl. Katedral','l',[[590,69.1],[590,34]]],
- ['Jl. Teuku Umar','l',[[487,375],[545,345],[600,340]]],
- ['Jl. Lapangan Banteng Timur','l',[[620,69.1],[620,125]]]];
+ ['Jl. Teuku Umar','l',[[487,375],[545,345],[600,340]]]];
+/* kawasan Medan Merdeka sampai Kompleks Kemenkeu memakai sumbu jalan asli (js/gambir.js) */
+const GB=G.GAMBIR||require('./gambir.js');UTAMA.push(...GB.JALAN);
 /* Gelora Bung Karno: jalan lingkar stadion dan empat gerbang */
-const GBK=W(252,628),MONAS=[1812,-3246],SMG=W(355,637),HI=W(459,351),SNY=W(222,724);
+const GBK=W(252,628),MONAS=[1871,-3260],SMG=W(355,637),HI=W(459,351),SNY=W(222,724);
 {const L=[];for(let i=0;i<=40;i++){const a=i/40*2*PI;L.push([252+Math.cos(a)*26.5,628+Math.sin(a)*26.5])}UTAMA.push(['Lingkar Stadion GBK','k',L,1],['Pintu Barat GBK','k',[[225.5,628],[185,628]]],['Pintu Utara GBK','k',[[252,601.5],[250,552],[236,512]]],['Pintu Timur GBK','k',[[278.5,628],[300,606],[314,588]]],['Pintu Selatan GBK','k',[[252,654.5],[254,676],[262,693]]],['Lorong Timur GBK','p',[[278.5,628],[260.8,628]]],['Lorong Barat GBK','p',[[225.5,628],[243.2,628]]],['Lorong Utara GBK','p',[[252,601.5],[252,620.9]]],['Lorong Selatan GBK','p',[[252,654.5],[252,635.1]]])}
 /* bundaran: jalan melingkar, ruas di dalamnya dibuang */
-const BUNDAR=[['Bundaran HI',459,351,42],['Bundaran Senayan',222,724,42]];for(const[n,x,y,r]of BUNDAR){const L=[];for(let i=0;i<=30;i++){const a=(i+.37)/30*2*PI;L.push([x+Math.cos(a)*r/PX,y+Math.sin(a)*r/PX])}UTAMA.push([n,'k',L,1])}
+const BUNDAR=[['Bundaran HI',459,351,42],['Bundaran Senayan',222,724,42],...GB.BUNDAR];for(const[n,x,y,r]of BUNDAR){const L=[];for(let i=0;i<=30;i++){const a=(i+.37)/30*2*PI;L.push([x+Math.cos(a)*r/PX,y+Math.sin(a)*r/PX])}UTAMA.push([n,'k',L,1])}
 /* kanal dan sungai: [setengah lebar, titik] */
-const KALI=[['Banjir Kanal Barat',13,[[205,-4],[245,62],[283,110],[318,190],[320,262],[304,330],[307,382],[330,408],[395,424],[460,437],[545,455],[640,484],[745,512],[779,530]]],['Kali Krukut',6,[[336,745],[330,690],[322,640],[336,600],[340,560],[322,520],[336,470],[352,428],[356,414]]],['Kali Ciliwung',7,[[752,750],[720,690],[705,620],[728,560],[740,511]]]];
+const KALI=[['Banjir Kanal Barat',13,[[205,-4],[245,62],[283,110],[318,190],[320,262],[304,330],[307,382],[330,408],[395,424],[460,437],[545,455],[640,484],[745,512],[779,530]]],['Kali Krukut',6,[[336,745],[330,690],[322,640],[336,600],[340,560],[322,520],[336,470],[352,428],[356,414]]],['Kali Ciliwung Hulu',7,[[752,750],[720,690],[705,620],[728,560],[740,511]]]].concat(GB.KALI);
 /* taman dan kawasan terbuka: [nama, bentuk] ; kotak [x0,z0,x1,z1] atau lingkaran [x,z,r] */
 const kotakPx=(a,b,c,d)=>[...W(a,b),...W(c,d)];
-const TAMAN=[['Monumen Nasional',kotakPx(465.5,89,545,188.5)],['Lapangan Banteng',kotakPx(564,75.5,614,117)],['Taman GBK',[...GBK,205]],['Taman Suropati',[...W(575,378),52]],['Taman Menteng',kotakPx(528,304,546,326)],['Hutan Kota',kotakPx(214,556,234,592)],['Taman Semanggi',[...SMG,322]],['Taman Waduk Setiabudi',kotakPx(478,492,508,512)],['Taman Barat',kotakPx(120,185,146,214)],['Taman Benhil',kotakPx(334,446,366,476)]];
+/* bentuk bebas: {p:[[x,z],...], b:[x0,z0,x1,z1]} */const poli=L=>{const p=L.map(q=>GB.w(...q)),b=[1e9,1e9,-1e9,-1e9];for(const[x,z]of p){b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],z);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],z)}return{p,b}},WIL=poli(GB.DATA.WIL);
+const TAMAN=[['Monumen Nasional',poli(GB.DATA.MONAS)],['Lapangan Banteng',poli(GB.DATA.BANTENG)],['Taman GBK',[...GBK,205]],['Taman Suropati',[...W(575,378),52]],['Taman Menteng',kotakPx(528,304,546,326)],['Hutan Kota',kotakPx(214,556,234,592)],['Taman Semanggi',[...SMG,322]],['Taman Waduk Setiabudi',kotakPx(478,492,508,512)],['Taman Barat',kotakPx(120,185,146,214)],['Taman Benhil',kotakPx(334,446,366,476)]];
 /* kawasan tanpa jalan kecil dan tanpa gedung umum (diisi bangunan khusus) */
-const KOSONG=[...TAMAN.map(t=>t[1]),[...HI,60],[...SNY,60],[SMG[0],SMG[1],330],kotakPx(622,73,651,121),kotakPx(553,40,588,66),kotakPx(592,38,612,66),kotakPx(166,676,179,708),kotakPx(436,340,453,372),[...GBK,330]];
-const dalam=(b,x,z,q=0)=>b.length===3?(x-b[0])**2+(z-b[1])**2<(b[2]+q)**2:x>b[0]-q&&x<b[2]+q&&z>b[1]-q&&z<b[3]+q;
+const KOSONG=[...TAMAN.map(t=>t[1]),WIL,[...HI,60],[...SNY,60],[...GB.w(820,815),46],[SMG[0],SMG[1],330],kotakPx(166,676,179,708),kotakPx(436,340,453,372),[...GBK,330]];
+const dalam=(b,x,z,q=0)=>b.p?x>b.b[0]&&x<b.b[2]&&z>b.b[1]&&z<b.b[3]&&dalamPoli(b.p,x,z):b.length===3?(x-b[0])**2+(z-b[1])**2<(b[2]+q)**2:x>b[0]-q&&x<b[2]+q&&z>b[1]-q&&z<b[3]+q;
+const dalamPoli=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>z)!==(P[j][1]>z)&&x<(P[j][0]-P[i][0])*(z-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c};
 let bibit=20261;const acak=()=>(bibit=(bibit*16807)%2147483647)/2147483647;
 /* ---- garis ---- */
 function halus(P,r=60){/* bulatkan sudut dengan lengkung kuadrat */const o=[P[0]];for(let i=1;i<P.length-1;i++){const a=P[i-1],b=P[i],c=P[i+1],u=[a[0]-b[0],a[1]-b[1]],w=[c[0]-b[0],c[1]-b[1]],lu=Math.hypot(...u),lw=Math.hypot(...w),t=Math.min(r,lu*.45,lw*.45),p=[b[0]+u[0]/lu*t,b[1]+u[1]/lu*t],q=[b[0]+w[0]/lw*t,b[1]+w[1]/lw*t],bl=PI-Math.acos(jepit((u[0]*w[0]+u[1]*w[1])/lu/lw,-1,1)),n=Math.max(1,Math.ceil(bl/.12));for(let k=0;k<=n;k++){const s=k/n,m=1-s;o.push([m*m*p[0]+2*m*s*b[0]+s*s*q[0],m*m*p[1]+2*m*s*b[1]+s*s*q[1]])}}o.push(P[P.length-1]);return o}
@@ -99,7 +91,7 @@ function bangun(){bibit=20261;
   {const kotak=J.map(j=>{const b=[1e9,1e9,-1e9,-1e9];for(const p of j.P){b[0]=Math.min(b[0],p[0]);b[1]=Math.min(b[1],p[1]);b[2]=Math.max(b[2],p[0]);b[3]=Math.max(b[3],p[1])}return b});
    for(let a=0;a<J.length;a++)for(let b=a+1;b<J.length;b++){if(kotak[a][0]>kotak[b][2]+2||kotak[b][0]>kotak[a][2]+2||kotak[a][1]>kotak[b][3]+2||kotak[b][1]>kotak[a][3]+2)continue;const A=J[a].P,B=J[b].P;for(let s=0;s<A.length-1;s++)for(let t=0;t<B.length-1;t++){const r=potong(A[s],A[s+1],B[t],B[t+1]);if(r){const x=A[s][0]+(A[s+1][0]-A[s][0])*r[0],z=A[s][1]+(A[s+1][1]-A[s][1])*r[0];if(semu(x,z))continue;const S=cari(x,z);cut[a].push([pjg[a][s]+r[0]*(pjg[a][s+1]-pjg[a][s]),S]);cut[b].push([pjg[b][t]+r[1]*(pjg[b][t+1]-pjg[b][t]),S])}}
      /* ujung yang menempel */for(const[p,q,P,Q]of[[a,b,A,B],[b,a,B,A]])for(const u of[0,P.length-1]){const e=P[u];for(let t=0;t<Q.length-1;t++){const d=dekatSeg(e[0],e[1],Q[t],Q[t+1]);if(d[0]<.6){const S=cari(d[2],d[3]);cut[p].push([pjg[p][u],S]);cut[q].push([pjg[q][t]+d[1]*(pjg[q][t+1]-pjg[q][t]),S]);break}}}}}
-  const ruas=[];const tambah=(a,b,P,k,n,o={})=>{const s=[0];for(let i=1;i<P.length;i++)s.push(s[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const r={i:ruas.length,a:a.i,b:b.i,P,s,L:s[s.length-1],k,n,K:KELAS[k],t0:0,t1:0,...o};ruas.push(r);a.r.push([r.i,0]);b.r.push([r.i,1]);return r};
+  const ruas=[];const tambah=(a,b,P,k,n,o={})=>{const s=[0];for(let i=1;i<P.length;i++)s.push(s[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const K_=KELAS[k],r={i:ruas.length,a:a.i,b:b.i,P,s,L:s[s.length-1],k:K_.d||k,n,K:K_,t0:0,t1:0,...o};if(K_.satu)r.arah=1;ruas.push(r);a.r.push([r.i,0]);b.r.push([r.i,1]);return r};
   const ambil=(j,c,d0,d1)=>{const o=[],at=d=>{let i=0;while(i<c.length-2&&c[i+1]<d)i++;const t=(d-c[i])/(c[i+1]-c[i]||1),a=j.P[i],b=j.P[i+1];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]};o.push(at(d0));for(let i=0;i<c.length;i++)if(c[i]>d0+.5&&c[i]<d1-.5)o.push(j.P[i]);o.push(at(d1));return o};
   J.forEach((j,i)=>{const L=pjg[i][pjg[i].length-1];let C=cut[i].slice();const e0=j.P[0],e1=j.P[j.P.length-1],tutup=Math.hypot(e0[0]-e1[0],e0[1]-e1[1])<1;C.sort((a,b)=>a[0]-b[0]);C=C.filter((c,k)=>!k||c[1]!==C[k-1][1]);if(tutup){if(C.length<2)return;for(let k=0;k<C.length-1;k++)tambah(C[k][1],C[k+1][1],ambil(j,pjg[i],C[k][0],C[k+1][0]),j.k,j.n);const l=C[C.length-1],f=C[0];if(l[1]!==f[1])tambah(l[1],f[1],[...ambil(j,pjg[i],l[0],L).slice(0,-1),...ambil(j,pjg[i],0,f[0])],j.k,j.n);return}
     if(!C.length||C[0][0]>24)C.unshift([0,cari(...e0)]);if(C[C.length-1][0]<L-24)C.push([L,cari(...e1)]);for(let k=0;k<C.length-1;k++)if(C[k][1]!==C[k+1][1]&&C[k+1][0]-C[k][0]>6){const P=ambil(j,pjg[i],C[k][0],C[k+1][0]),m=P.length>2?P[P.length>>1]:[(P[0][0]+P[P.length-1][0])/2,(P[0][1]+P[P.length-1][1])/2];if(!BUNDAR.some(b=>{const c=W(b[1],b[2]);return Math.hypot(m[0]-c[0],m[1]-c[1])<b[3]*.9}))tambah(C[k][1],C[k+1][1],P,j.k,j.n)}});
@@ -141,7 +133,7 @@ function bangun(){bibit=20261;
     if(n===2&&s.c[0].r.k===s.c[1].r.k&&s.c[0].d[0]*s.c[1].d[0]+s.c[0].d[1]*s.c[1].d[1]<-.94){s.sambung=1;continue}
     for(let i=0;i<n;i++){const a=s.c[i],b=s.c[(i+1)%n];let th=b.w-a.w;if(i===n-1)th+=2*PI;if(n===1)continue;a.th=th;if(th<PI-.12){const sn=Math.max(.3,Math.sin(th)),cs=Math.cos(th),g=Math.min(7,3+Math.min(a.h,b.h)*.5);a.t=Math.max(a.t,(b.h+a.h*cs)/sn+g);b.t=Math.max(b.t,(a.h+b.h*cs)/sn+g)}}
     for(const c of s.c){c.t=jepit(c.t,n===1?0:Math.min(6,s.besar),Math.min(46,c.r.L*.45));if(c.u)c.r.t1=c.t;else c.r.t0=c.t}
-    /* lampu merah hanya di pertemuan jalan besar */s.lampu=s.c.filter(c=>c.h>=7).length>=3&&!dalam([...HI,90],s.x,s.z)&&!dalam([...SNY,80],s.x,s.z)&&!dalam([...GBK,190],s.x,s.z)?1:0;if(s.lampu){/* kelompok fase: arah yang berhadapan menyala bersama */s.c.forEach(c=>{const m=((c.w-s.c[0].w)%PI+PI)%PI;c.f=m<PI/4||m>PI*3/4?0:1});s.geser=(s.i*7.3)%24}}
+    /* lampu merah hanya di pertemuan jalan besar */s.lampu=s.c.filter(c=>c.h>=7||c.r.arah&&c.h>6).length>=3&&!GB.BUNDAR.some(b=>{const q=W(b[1],b[2]);return Math.hypot(s.x-q[0],s.z-q[1])<60})&&!dalam([...HI,90],s.x,s.z)&&!dalam([...SNY,80],s.x,s.z)&&!dalam([...GBK,190],s.x,s.z)?1:0;if(s.lampu){/* kelompok fase: arah yang berhadapan menyala bersama */s.c.forEach(c=>{const m=((c.w-s.c[0].w)%PI+PI)%PI;c.f=m<PI/4||m>PI*3/4?0:1});s.geser=(s.i*7.3)%24}}
   /* ---- kisi pencarian ruas ---- */
   const KS=32,kis=new Map(),kk=(x,z)=>Math.floor(x/KS)*8192+Math.floor(z/KS);
   for(const r of R)for(let i=0;i<r.P.length-1;i++){const a=r.P[i],b=r.P[i+1],m=r.K.h+r.K.t+2;for(let x=Math.floor((Math.min(a[0],b[0])-m)/KS);x<=Math.floor((Math.max(a[0],b[0])+m)/KS);x++)for(let z=Math.floor((Math.min(a[1],b[1])-m)/KS);z<=Math.floor((Math.max(a[1],b[1])+m)/KS);z++){const k=x*8192+z;(kis.get(k)||kis.set(k,[]).get(k)).push(r,i)}}
@@ -160,6 +152,6 @@ function bangun(){bibit=20261;
     if(akhir<0)return null;const rs=[B.r],ek=[];r_(B.r,masuk?B.d:0,masuk?B.r.L:B.d,ek);if(!masuk)ek.reverse();/* dari tujuan mundur */const o=[[B.x,B.z],...ek];let q=akhir;while(dr[q]>=0){const r=R[q>>1],m=r.P.slice();rs.push(r);o.push(...(q&1?m:m.reverse()));q=dr[q]}const aw=[];r_(A.r,q&1?0:A.d,q&1?A.d:A.r.L,aw);if(!(q&1))aw.reverse();o.push(...aw,[A.x,A.z]);rs.push(A.r);return selesai(o.reverse(),rs.reverse())}
   const r_=(r,d0,d1,o)=>{for(let i=0;i<r.P.length;i++)if(r.s[i]>d0+.5&&r.s[i]<d1-.5)o.push(r.P[i])};
   const selesai=(P,rs)=>{const o=[P[0]];for(const p of P){const l=o[o.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>1.2)o.push(p)}const s=[0];for(let i=1;i<o.length;i++)s.push(s[i-1]+Math.hypot(o[i][0]-o[i-1][0],o[i][1]-o[i-1][1]));return{P:o,s,L:s[s.length-1],r:rs}};
-  return{ruas:R,simpul,kali,TAMAN,KOSONG,KELAS,permukaan,dekat,pada,rute,dalam,dekatSeg,W,GBK,MONAS,SMG,HI,SNY,B:[tepiX[0],tepiZ[0],tepiX[1],tepiZ[1]],J}}
+  return{ruas:R,simpul,kali,TAMAN,KOSONG,KELAS,permukaan,dekat,pada,rute,dalam,dalamPoli,WIL,GB,dekatSeg,W,GBK,MONAS,SMG,HI,SNY,B:[tepiX[0],tepiZ[0]-262/* Gunung Sahari dan Bungur */,tepiX[1],tepiZ[1]],J}}
 G.PETA={bangun,W,PX};if(typeof module!=='undefined')module.exports=G.PETA;
 })(typeof window!=='undefined'?window:globalThis);
