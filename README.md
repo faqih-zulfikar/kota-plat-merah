@@ -24,6 +24,10 @@ Menambah tempat: tambahkan entri di akhir `TEMPAT` (enam yang pertama jangan dig
 - Bila bangunan atau tata letak berubah, buat ulang `server/src/peta.js` dari keluaran `petaServer()` (buka dengan `#uji`, jalankan `KOTA.ev('petaServer()')`), lalu tayangkan server sebelum halaman.
 - Performa: tiap avatar satu mesh bertulang, avatar jauh memakai bentuk diam, dan resolusi menyesuaikan sendiri (`aturResolusi`).
 
+## Statistik anonim
+
+Blok `LACAK` di awal `index.html` mencatat masuk kota, tempat, game yang dibuka, tugas dan lomba yang selesai, sambungan online, dan galat program untuk Dasbor Game (folder 22). Nama, chat, posisi, dan kode ruang tidak dikirim. Pemain bisa mematikannya di Setelan. `#uji` dan localhost tidak mencatat.
+
 ## Server online (folder `server/`)
 
 Cloudflare Worker + Durable Objects, terpisah dari halaman kota. Satu ruang memuat 25 orang, maksimal 15 dari satu jaringan.
