@@ -1,0 +1,33 @@
+/* Petugas yang mengejar bisa dilawan: dipukul, ditendang, disenggol motor atau mobil, dikenai gelombang, atau diinjak robot, sampai darahnya habis.
+   Yang jatuh dari motornya bertarung jalan kaki memakai orang yang sama dengan lawan lain (js/aksi.js). Kalah berarti lari mengurus formulir, tidak ada yang mati. */
+window.POLISI=function(D,AX,J){'use strict';const HP=D.HP;
+/* ================= SETELAN: ubah di sini ================= */
+const DARAH=90,TAMBAH=14/* darah tambahan tiap level tilang */,TURUN=7/* m, jarak petugas turun dari motor kalau sudah dilawan */,JEDA=11/* detik sampai bantuan datang */,CUKUP=2/* yang harus dikalahkan = level + angka ini, lalu semuanya mundur */;
+const KATA={turun:['"Baik. Saya turun. Tolong pegang buku tilangnya sebentar."','"Melawan petugas itu ada formulirnya, Pak!"','"Saya sudah pemanasan sejak apel pagi."'],kalah:['"Cukup... saya tulis: pelanggar kooperatif."','"Saya mundur. Ini bukan jam dinas saya."','"Tolong sampaikan ke komandan, helmnya masih utuh."'],tabrak:['"Motor dinas saya! Cicilannya negara!"','"Itu spion baru datang kemarin, Pak!"'],habis:'Petugas mundur. Laporannya menunggu tanda tangan'};
+/* ========================================================= */
+const PI=Math.PI,acak=Math.random,pilih=a=>a[acak()*a.length|0],jepit=(v,a,b)=>v<a?a:v>b?b:v,PLS=J.PLS;let lawanT=0,ko=0,jeda=0,bilT=0;
+const nyawa=p=>p.maks||(p.maks=p.hp=DARAH+TAMBAH*J.level());
+const ucap=(n,p)=>{if(performance.now()<bilT)return;bilT=performance.now()+3500;J.kirim('Petugas',pilih(KATA[n]),4)};
+/* petugas pindah dari motornya ke dua kakinya */
+function turun(p,jatuh,ux=0,uz=0,dr=0){if(p.o)return p.o;nyawa(p);const s=Math.sin(p.a),k=Math.cos(p.a);let x=p.x+k*.9,z=p.z-s*.9;if(D.padat(x,z)){x=p.x-k*.9;z=p.z+s*.9}const o=AX.lahir('polisi',x,p.y+.05,z,p.a,{hp:p.hp,jahat:1,nama:'Petugas'});o.maks=p.maks;o.pol=p;p.o=o;p.v=0;p.tinggal=0;if(jatuh){p.rebah=1;o.vx=ux*dr;o.vz=uz*dr;o.vy=2.4;o.napak=false;o.st='roboh';o.t=o.hp>0?1.6:0;o.tb.pose('rebah',{ulang:1,cd:.1})}else{o.st='ajar';o.cd=.7+acak();ucap('turun')}return o}
+/* luka untuk petugas yang masih di atas motor */
+function luka(p,n,ux,uz,dr,jn){nyawa(p);const S=J.S;lawanT=25;if(p.o)return;p.hp-=n;if(J.level()<2)J.langgar(2-S.tilang+.01,'Melawan petugas');else J.langgar(.25,'');p.lt=(p.lt||0)+dr;D.percik(p.x,p.y+1.2,p.z,8);const jatuh=n>=16||p.hp<=p.maks*.55||p.hp<=0;if(jatuh){const o=turun(p,true,ux,uz,Math.min(9,dr+2));if(p.hp<=0)tumbang(o)}else{p.v*=.5;p.miring=(ux*Math.cos(p.a)-uz*Math.sin(p.a))*-.5}J.pukul(n>18?1:.6)}
+function tumbang(o){if(o.kalah)return;o.kalah=1;const p=o.pol;p.hp=0;ko++;ucap('kalah');J.simpan.petugas=(J.simpan.petugas||0)+1;jeda=JEDA;if(ko>=J.level()+CUKUP){ko=0;J.bebas();J.besar('BEBAS TILANG','Buku tilangnya tertinggal, isinya gambar gunung',2.6);lawanT=0}else J.kata('Petugas tumbang, '+Math.max(1,J.level()+CUKUP-ko)+' lagi sampai mereka mundur','#7cf29a')}
+/* ayunan jalan kaki: mengenai petugas bermotor terdekat di depan */
+function pukulan(x,z,sx,sz,j,n,dr,jn){for(const p of PLS){if(p.o||p.tinggal)continue;const dx=p.x-x,dz=p.z-z,d=Math.hypot(dx,dz);if(d>j+.75||(dx*sx+dz*sz)/(d||1)<.3||Math.abs(p.y-J.S.y)>1.4)continue;luka(p,n,dx/(d||1),dz/(d||1),dr,jn);return 1}return 0}
+/* petugas bermotor terdekat, supaya badan pemain menghadap ke sana */const sasar=j=>{const S=J.S;let b=null,s=j;for(const p of PLS){if(p.o||p.tinggal||Math.abs(p.y-S.y)>1.4)continue;const d=Math.hypot(p.x-S.x,p.z-S.z);if(d<s){s=d;b={x:p.x,z:p.z,teman:1}}}return b};
+function ledakan(x,z,r,n,dr=8){let k=0;for(const p of PLS){if(p.o||p.tinggal)continue;const dx=p.x-x,dz=p.z-z,d=Math.hypot(dx,dz)||1;if(d<r){luka(p,n*(1-d/r*.5),dx/d,dz/d,dr*(1-d/r*.6));k++}}return k}
+/* pijakan robot juga mengenai petugas yang sedang jalan kaki */
+function diinjak(x,z,r){ledakan(x,z,r,300,11);for(const o of AX.LW)if(o.pol&&!o.mati&&o.st!=='roboh'&&o.st!=='kabur'&&Math.hypot(o.x-x,o.z-z)<r){const l=Math.hypot(o.x-x,o.z-z)||1;AX.cedera(o,300,(o.x-x)/l,(o.z-z)/l,10,'kait')}}
+/* stik baseball dan tendangan dari atas motor: l, f = letak menurut arah motor pemain */
+function dariMotor(m,letak){for(const p of PLS){if(p.o||p.tinggal||Math.abs(p.y-J.S.y)>1.5)continue;const[l,f]=letak(J.S,p);if(l*m.s<-.2||Math.abs(l)>2.7||Math.abs(f)>2.1)continue;const S=J.S,u=Math.sign(l||m.s);luka(p,m.j?17:26,Math.cos(S.a)*u,-Math.sin(S.a)*u,m.j?5:3);return p}return null}
+function langkah(dt){const S=J.S;if(lawanT>0)lawanT-=dt;if(jeda>0)jeda-=dt;if(!J.level()&&!PLS.length){ko=0;lawanT=0}
+ for(let i=PLS.length-1;i>=0;i--){const p=PLS[i],o=p.o,d=Math.hypot(p.x-S.x,p.z-S.z);if(p.lt){const q=p.lt*dt*3;p.x+=Math.cos(p.a)*q*(i%2?1:-1);p.lt*=Math.exp(-dt*5);if(Math.abs(p.lt)<.05)p.lt=0}
+  if(o){p.v=0;if(o.pol!==p){p.o=null;continue}p.hp=Math.max(0,o.hp);if(o.hp<=0)tumbang(o);const do_=Math.hypot(o.x-S.x,o.z-S.z);if(o.mati){if(o.kalah){/* motornya ditinggal sampai pemain menjauh */p.tinggal=1;p.o=null}else{p.o=null;p.rebah=0}}else if(!o.kalah&&o.st==='bangun'&&o.t>.7){o.st='ajar';o.t=0;o.cd=.8}else if(!o.kalah&&(!S.jalan||do_>24||S.raksa)&&(o.st==='ajar'||o.st==='diam')){/* pemain kabur: petugas kembali ke motornya */o.naik=(o.naik||0)+dt;if(o.naik>1.6){J.buang(o);p.o=null;p.rebah=0;p.x=o.x;p.z=o.z}}else o.naik=0;continue}
+  if(p.tinggal){p.v=0;if(d>90)PLS.splice(i,1);continue}
+  if(S.jalan&&!S.raksa&&!S.terbang&&lawanT>0&&J.level()&&d<TURUN&&Math.abs(p.y-S.y)<1.5){turun(p,false);continue}
+  /* disenggol kendaraan pemain */if(!S.jalan&&!S.ruang&&!(p.sg>0)&&Math.abs(p.y-S.y)<1.5){const v=Math.abs(S.v),s=Math.sin(S.a),k=Math.cos(S.a),dx=p.x-S.x,dz=p.z-S.z,f=dx*s+dz*k,l=dx*k-dz*s,w=(S.mob?S.mob.w/2:.35)+.45,h=(S.mob?S.mob.p/2:.95)+.95,rel=v-p.v*Math.cos(p.a-S.a);if(Math.abs(l)<w&&Math.abs(f)<h&&rel*Math.sign(f*S.v||1)>4){p.sg=.8;luka(p,rel*(S.mob?5:2.6),s*Math.sign(S.v)+k*Math.sign(l)*.4,k*Math.sign(S.v)-s*Math.sign(l)*.4,rel*.7);S.v*=S.mob?.9:.7;S.guncang=Math.max(S.guncang,.3);ucap('tabrak');J.serpih(p.x,p.y,p.z,rel)}}if(p.sg>0)p.sg-=dt}}
+/* pemain pingsan saat melawan: dianggap sudah diproses */
+function menang(){let a=0;for(const p of PLS)if(p.o||lawanT>0)a=1;if(!a||!J.level())return false;J.bebas();ko=0;lawanT=0;J.kirim('Petugas','"Tilangnya saya selipkan di saku, Pak. Istirahat dulu."',4.5);return true}
+const V0=D.V();function hud({cx,W,H}){for(const p of PLS){if(p.o||!p.maks||p.hp>=p.maks||p.tinggal)continue;V0.set(p.x,p.y+2.15,p.z).project(D.CAM);if(V0.z>1)continue;const x=(V0.x+1)*W/2,y=(1-V0.y)*H/2;cx.fillStyle='#000a';cx.fillRect(x-23,y-3,46,6);cx.fillStyle='#6fb1ff';cx.fillRect(x-22,y-2,44*Math.max(0,p.hp/p.maks),4)}}
+return{sasar,dariMotor,luka,turun,pukulan,ledakan,diinjak,langkah,menang,hud,get jeda(){return jeda},get lawan(){return lawanT>0||PLS.some(p=>p.o)},bersih(){ko=0;lawanT=jeda=0},DARAH}};
