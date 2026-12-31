@@ -42,6 +42,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
+ASET KHAS INDONESIA
+Aset 3D oleh chalidade, https://github.com/chalidade/character-3d
+Dipakai: angkot, becak, ambulans, gerobak bakso, warteg, tukang parkir, mbak jamu, preman penagih, buto ijo, dan komodo.
+Aset diubah untuk game ini: jumlah segitiga dikurangi, tekstur dikecilkan dan disatukan, tulang disesuaikan.
+Ketentuan lengkap: LISENSI-ASET-3D.txt. Asetnya sendiri tidak boleh dijual.
+
+
 DATA PETA
 Jalan, kali, Situ Cipondoh, rel, dan letak halte koridor Cipondoh, Daan Mogot, Meruya, sampai Grogol dan Kebon Jeruk: (c) kontributor OpenStreetMap, lisensi ODbL 1.0
 Bentuk Simpang Susun Semanggi, serta jalan, gedung, taman, kali, dan rel di kawasan Medan Merdeka, Gambir, Lapangan Banteng, dan Kompleks Kemenkeu: (c) kontributor OpenStreetMap, lisensi ODbL 1.0

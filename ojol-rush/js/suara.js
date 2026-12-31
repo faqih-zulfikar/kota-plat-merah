@@ -9,7 +9,7 @@ const LAPIS={sunyi:{},tenang:{tenang:.5},ruang:{tenang:.3},waspada:{dron:.4},kej
 const jepit=(v,a,b)=>v<a?a:v>b?b:v,acak=Math.random,AT={musik:.7,efek:.9,bisu:false};try{Object.assign(AT,JSON.parse(localStorage.getItem('ojolrush_suara')||'{}'))}catch(e){}
 let ac=null,utama,bEfek,bGema,bMusik,redam,batas,redup=1,sembunyi=false,arah=null;const PB={},JLN=new Set(),PUT={},LP={};const DGR={x:0,z:0,rx:1,rz:0,fx:0,fz:1};
 /* ---------- memasak bunyi di belakang layar ---------- */
-const DASAR=['langkah1','hantam1','besi1','sendi','ayun','kaca1','batu1','kerikil','isi','sinar'],LAIN=['langkah2','hantam2','muncul','sirene','runtuh','derit','ledak','api','panik1','kota','tenang','dron','pukul','naik','kunci','pukau','gesek','tiup','menang','langkah3','hantam3','besi2','kaca2','batu2','panik2','jet','koor','kalah'];
+const DASAR=['langkah1','hantam1','besi1','sendi','ayun','kaca1','batu1','kerikil','isi','sinar'],LAIN=['langkah2','hantam2','muncul','sirene','runtuh','derit','ledak','api','panik1','kota','tenang','dron','pukul','naik','kunci','pukau','gesek','tiup','menang','langkah3','hantam3','besi2','kaca2','batu2','panik2','jet','koor','kalah','guntur1','guntur2','badai','topan'];
 const ANT=[];let kerja=null,sibuk='',lokal=null,mulai_=false;const musikkah=n=>/^(tenang|dron|pukul|gesek|tiup|koor|menang|kalah|pukau|naik)$/.test(n);
 const pesan=(n,dulu)=>{if(PB[n]||sibuk===n)return;const i=ANT.indexOf(n);if(i>=0){if(!dulu)return;ANT.splice(i,1)}dulu?ANT.unshift(n):ANT.push(n);if(mulai_)giling()};
 function terima(n,K,sr){sibuk='';if(K){const b=new AudioBuffer({length:K[0].length,numberOfChannels:K.length,sampleRate:sr});K.forEach((k,i)=>b.copyToChannel(k,i));PB[n]=b;if(LAPIS_.has(n))nyalakan(n);if(n.startsWith('gema')&&bGema)bGema.buffer=b}giling()}
