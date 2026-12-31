@@ -59,7 +59,7 @@ button:hover:not(:disabled){filter:brightness(1.12)}button:focus-visible{outline
     <div class="gar" id="gar"></div>
     <p class="keys ketik">Motor jalan otomatis. Panah kiri dan kanan untuk belok, panah bawah rem, Z dan X menendang, Spasi minum kopi.</p>
     <p class="keys sentuh">Layar otomatis mendatar dan motor jalan sendiri. Belok: tahan tepi kiri atau kanan layar. Rem, tendang, dan kopi di sebelah kanan.</p>
-    <p class="note">Game fiksi dan satir. Nama driver, resto, dan aplikasi rekaan. <a href="kota.html"><b>Mode jelajah kota</b></a> · <a href="kota.html?mode=balap"><b>Balapan di peta kota, bisa online (baru)</b></a> · <a href="KREDIT.txt" target="_blank">Kredit aset</a> · <a href="index-2d.html">Versi ringan 2D</a></p>
+    <div data-lacak></div><p class="note">Game fiksi dan satir. Nama driver, resto, dan aplikasi rekaan. <a href="kota.html"><b>Mode jelajah kota</b></a> · <a href="kota.html?mode=balap"><b>Balapan di peta kota, bisa online (baru)</b></a> · <a href="KREDIT.txt" target="_blank">Kredit aset</a> · <a href="index-2d.html">Versi ringan 2D</a></p>
     <p class="note" id="ver"></p>
     <script src="js/versi.js"></script><script>if(window.VERSI)document.getElementById("ver").textContent="Versi "+VERSI.n+", diperbarui "+VERSI.t</script>
   </div></div>
@@ -67,6 +67,7 @@ button:hover:not(:disabled){filter:brightness(1.12)}button:focus-visible{outline
   <div class="ov" id="pz" hidden><div class="card" style="max-width:360px"><h2>Ngopi sebentar</h2><p>Aplikasi dijeda. Customer masih menunggu.</p><div class="aksi"><button id="resume">Lanjut narik</button><button class="alt" id="quit">Batalkan orderan</button></div></div></div>
   <div class="ov" id="muat"><h1>Ojol Rush</h1><i><u id="bar"></u></i><span id="mt">Memuat jalanan Jakarta</span></div>
 </div>
+<script src="js/lacak.js"></script><script>window.LACAK=window.LACAK||new Proxy({},{get:()=>()=>{}})/* game tetap jalan walau pencatat diblokir */</script>
 <script src="js/tegak.js"></script>
 <script>
 {'use strict';
@@ -130,12 +131,12 @@ let layar=null;function hud(){cx.clearRect(0,0,W,H);if(!S||!run&&!S.done||!$('me
   S.pops.forEach((p,i)=>{cx.globalAlpha=Math.min(1,p.t*2);F(700,kecil?20:26);cx.textAlign='center';cx.lineWidth=5;cx.lineJoin='round';cx.strokeStyle='#000b';const yy=H*.27+i*32;cx.strokeText(p.txt,W/2,yy);cx.fillStyle=p.col;cx.fillText(p.txt,W/2,yy)});cx.globalAlpha=1;
   if(S.t<2.2&&!S.done){F(800,kecil?64:96);cx.lineWidth=9;cx.strokeStyle='#0009';cx.textAlign='center';const t=S.t<1.4?'Siap':'Gas!';cx.strokeText(t,W/2,H*.4);tl(t,W/2,H*.4,'#ffc928','center')}}
 /* ---------- alur ---------- */
-function finish(){S.done=true;run=false;engOff();$('pause').hidden=$('pad').hidden=true;const rank=1+S.riv.filter(r=>r.fin).length,n=S.riv.length+1,bonus=[20000,12000,6000,2000,0,0][rank-1],tip=S.food>=80?8000:S.food>=50?3000:0,pay=15000+bonus+tip+S.coins-S.fine,stars=clamp(5-(rank-1)-(S.food<80?1:0)-(S.food<50?1:0)-(S.fine?1:0),1,5);store.saldo=Math.max(0,store.saldo+pay);if(rank<=3)store.unl=Math.max(store.unl,Math.min(ROUTES.length-1,S.ri+1));store.best[S.ri]=Math.max(store.best[S.ri]||0,stars);save();
+function finish(){S.done=true;run=false;engOff();$('pause').hidden=$('pad').hidden=true;const rank=1+S.riv.filter(r=>r.fin).length,n=S.riv.length+1,bonus=[20000,12000,6000,2000,0,0][rank-1],tip=S.food>=80?8000:S.food>=50?3000:0,pay=15000+bonus+tip+S.coins-S.fine,stars=clamp(5-(rank-1)-(S.food<80?1:0)-(S.food<50?1:0)-(S.fine?1:0),1,5);store.saldo=Math.max(0,store.saldo+pay);if(rank<=3)store.unl=Math.max(store.unl,Math.min(ROUTES.length-1,S.ri+1));store.best[S.ri]=Math.max(store.best[S.ri]||0,stars);save();LACAK.selesai({r:S.ri,pos:rank,bt:stars});
   $('rStars').textContent='★'.repeat(stars)+'☆'.repeat(5-stars);$('rTitle').textContent=rank===1?'Orderan prioritas!':rank<=3?'Sampai juga, Kak':'Kalah cepat, Bang';$('rSub').textContent=S.food<50?'Customer: "Kok kuahnya tinggal setengah?"':rank===1?'Satpam Kemenkeu membukakan palang. Customer kasih bintang lima.':rank<=3?'Customer: "Makasih, Pak. Titip di lobi ya."':'Customer sempat mau batalkan. Untung rapatnya molor.';
   $('rGrid').innerHTML=[['Posisi',rank+' dari '+n],['Pesanan',Math.round(S.food)+'%'],['Ongkir dasar',rp(15000)],['Bonus posisi',rp(bonus)],['Tip customer',rp(tip)],['Uang di jalan',rp(S.coins)],['Tilang',S.fine?'-'+rp(S.fine):'Rp0'],['Total masuk',rp(pay)]].map(([a,b])=>'<div>'+a+'<b>'+b+'</b></div>').join('');$('res').hidden=false;snd(rank<=3?660:220,.4,'triangle',.07,rank<=3?330:-80)}
-function start(i){newRace(i);run=true;paused=false;keys={};halus=0;['menu','res','pz'].forEach(k=>$(k).hidden=true);$('pause').hidden=$('pad').hidden=false;TEGAK.mendatar(true,size);engOn();snd(440,.12);setTimeout(()=>snd(660,.2),900);wrap.focus?.()}
+function start(i){LACAK.mulai('klasik',{r:i});newRace(i);run=true;paused=false;keys={};halus=0;['menu','res','pz'].forEach(k=>$(k).hidden=true);$('pause').hidden=$('pad').hidden=false;TEGAK.mendatar(true,size);engOn();snd(440,.12);setTimeout(()=>snd(660,.2),900);wrap.focus?.()}
 let mt=0;const kamMenu=(C,{titik,s,V})=>{const sm=W<700,a=mt*.12;C.position.copy(titik(s+Math.cos(a)*1.2+3.6,-1.5+(sm?1.6:2.5)+Math.sin(a)*.9,1.55));const t=titik(s-.2,-1.5+(sm?0:1.35),sm?.35:1.0);C.lookAt(t)};
-function menu(){TEGAK.mendatar(false,size);run=false;engOff();$('pause').hidden=$('pad').hidden=true;['res','pz'].forEach(k=>$(k).hidden=true);newRace(Math.min(store.unl,4)===2||store.unl===3?2:0);S.t=3;S.cars=S.cars.filter(c=>c.pos>60);S.riv.forEach((r,k)=>{r.pos=[-2.6,-4.6,-7,-9,-11][k];r.x=[-3.6,1,-1.8,2.6,-4.8][k]});S.pandang=kamMenu;$('saldo').textContent=rp(store.saldo);
+function menu(){LACAK.keluar();TEGAK.mendatar(false,size);run=false;engOff();$('pause').hidden=$('pad').hidden=true;['res','pz'].forEach(k=>$(k).hidden=true);newRace(Math.min(store.unl,4)===2||store.unl===3?2:0);S.t=3;S.cars=S.cars.filter(c=>c.pos>60);S.riv.forEach((r,k)=>{r.pos=[-2.6,-4.6,-7,-9,-11][k];r.x=[-3.6,1,-1.8,2.6,-4.8][k]});S.pandang=kamMenu;$('saldo').textContent=rp(store.saldo);
   $('routes').innerHTML=ROUTES.map((r,i)=>'<button class="rt" data-r="'+i+'"'+(i>store.unl?' disabled':'')+'><span>'+r.n+' ke '+r.to+'<small>'+r.riv+' lawan, '+['siang','sore','malam'][r.sky]+(r.rain?', hujan':'')+(r.pol?', rawan razia':'')+'</small></span><b>'+(i>store.unl?'Terkunci':store.best[i]?'★'.repeat(store.best[i]):'Ambil')+'</b></button>').join('');
   $('gar').innerHTML=UPG.map(u=>{const l=store[u.k],c=COST[l];return'<button data-u="'+u.k+'"'+(l>=3||store.saldo<c?' disabled':'')+'><b>'+u.n+'</b><span class="lv">'+'●'.repeat(l)+'○'.repeat(3-l)+'</span><span>'+(l>=3?'Maksimal':rp(c))+'</span><small>'+u.d+'</small></button>'}).join('');$('menu').hidden=false}
 $('routes').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b&&!b.disabled)start(+b.dataset.r)});
@@ -153,7 +154,7 @@ const lukis=dt=>{D.gambar(S,paused?0:dt,halus);hud()};
 function loop(ts){const ms=ts-last,dt=Math.min(.05,ms/1000||0);last=ts;langkah(dt);if(S&&!(paused&&S.beku)){lukis(dt);S.beku=paused}if(!document.hidden)D.aturResolusi(ms);requestAnimationFrame(loop)}
 /* ---------- memuat ---------- */
 const lapor=(p,t)=>{$('bar').style.width=p*100+'%';if(t)$('mt').textContent=t},skrip=u=>new Promise((o,x)=>{const s=document.createElement('script');s.src=u;s.onload=o;s.onerror=()=>x(Error('berkas '+u+' gagal dimuat'));document.head.append(s)});
-const gagal=e=>{console.error(e);$('mt').innerHTML='Versi 3D tidak bisa dibuka di perangkat ini.<br><a href="index-2d.html">Main versi ringan 2D</a>';$('bar').parentNode.hidden=true};
+const gagal=e=>{console.error(e);LACAK.galat(e&&e.message||e,'muat');$('mt').innerHTML='Versi 3D tidak bisa dibuka di perangkat ini.<br><a href="index-2d.html">Main versi ringan 2D</a>';$('bar').parentNode.hidden=true};
 (async()=>{let n=0;const L=['js/three.min.js','aset/langit.js','aset/gedung.js','aset/jalan.js','aset/orang.js','js/benda.js','js/mobil.js','js/kemenkeu.js','js/dunia.js'];await Promise.all(L.map(u=>skrip(u).then(()=>lapor(++n/L.length*.6))));D=DUNIA(cv);size();await D.siap((p,t)=>lapor(.6+p*.4,t));menu();lukis(.016);$('muat').hidden=true;if(UJI)window.OJOL={get S(){return S},D,ROUTES,store,start,update,langkah,lukis,menu,keys,setPause,ukur:size,get run(){return run}};else requestAnimationFrame(loop)})().catch(gagal);
 }
 </script>

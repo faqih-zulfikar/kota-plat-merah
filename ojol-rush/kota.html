@@ -76,11 +76,11 @@ button:hover:not(:disabled){filter:brightness(1.12)}button:focus-visible{outline
     <p id="mSaldo"></p>
     <div class="aksi"><button id="bMulai">Mulai narik</button><button class="kia" id="bKiamat">Mode kiamat</button><button class="alt" id="bPulang" style="display:none">Pulang-Pergi PNS</button><button class="alt" id="bBareng">Jelajah bersama</button><button class="alt" id="bBalap">Mode balapan</button><button class="alt" id="bKarakter">Karakter</button><button class="alt" id="bGarasi">Garasi</button></div>
     <div class="mutu" role="group"></div><div class="suara" role="group" aria-label="Suara"></div>
-    <p class="note">Game fiksi dan satir. Nama orang, warung, dan aplikasi rekaan; jarak kota dipadatkan. Aset 3D (sebagian, diubah) oleh chalidade, <a href="https://github.com/chalidade/character-3d" target="_blank" rel="noopener">github.com/chalidade/character-3d</a>. <a href="KREDIT.txt" target="_blank">Kredit aset dan peta</a> · <a href="index.html">Balapan klasik</a></p>
+    <div data-lacak></div><p class="note">Game fiksi dan satir. Nama orang, warung, dan aplikasi rekaan; jarak kota dipadatkan. Aset 3D (sebagian, diubah) oleh chalidade, <a href="https://github.com/chalidade/character-3d" target="_blank" rel="noopener">github.com/chalidade/character-3d</a>. <a href="KREDIT.txt" target="_blank">Kredit aset dan peta</a> · <a href="index.html">Balapan klasik</a></p>
     <p class="ver" id="ver"></p>
   </div></div>
   <div class="ov" id="hasil" hidden><div class="card"><div class="stars" id="rB"></div><h2 id="rJ"></h2><p id="rS"></p><div class="grid" id="rG"></div><div class="aksi"><button id="rLanjut">Lanjut keliling</button><button class="alt" id="rUlang">Ulangi orderan</button></div></div></div>
-  <div class="ov" id="jeda" hidden><div class="card" style="max-width:360px"><h2>Ngopi sebentar</h2><p>Aplikasi dijeda.</p><div class="mutu" role="group"></div><div class="suara" role="group" aria-label="Suara"></div><div class="aksi"><button id="jLanjut">Lanjut narik</button><button class="alt" id="jBatal">Batalkan orderan</button><button class="alt" id="jTautan" hidden>Salin tautan ruang</button><button class="alt" id="jKode" hidden>Kode rahasia</button><button class="kia" id="jKiamat" hidden>Mulai kiamat</button><button class="alt" id="jMons">Serangan monster</button><button class="alt" id="jMenu">Ke menu</button></div></div></div>
+  <div class="ov" id="jeda" hidden><div class="card" style="max-width:360px"><h2>Ngopi sebentar</h2><p>Aplikasi dijeda.</p><div class="mutu" role="group"></div><div class="suara" role="group" aria-label="Suara"></div><div data-lacak></div><div class="aksi"><button id="jLanjut">Lanjut narik</button><button class="alt" id="jBatal">Batalkan orderan</button><button class="alt" id="jTautan" hidden>Salin tautan ruang</button><button class="alt" id="jKode" hidden>Kode rahasia</button><button class="kia" id="jKiamat" hidden>Mulai kiamat</button><button class="alt" id="jMons">Serangan monster</button><button class="alt" id="jMenu">Ke menu</button></div></div></div>
   <div class="ov" id="tilang" hidden><div class="card" style="max-width:400px"><h2 id="tJ"></h2><p id="tU"></p><div class="grid" id="tG"></div><div class="aksi"><button id="tBayar"></button><button class="alt" id="tKabur">Kabur</button></div></div></div>
   <div class="ov" id="balap" hidden><div class="card" style="max-width:520px"><h2>Mode balapan</h2><p>Peta yang sama dengan mode jelajah. Lewati semua gapura berurutan, jalurnya bebas. Semua memakai motor dengan tenaga yang sama. Boleh saling pukul: J ayun stik baseball, K tendang ke samping. </p><p class="jari">Layar otomatis mendatar dan gasnya jalan sendiri. Belok: tahan tepi kiri atau kanan layar. Rem, Nitro, STIK, dan Tendang ada di sebelah kanan.</p>
     <div id="zRute"></div>
@@ -102,6 +102,7 @@ button:hover:not(:disabled){filter:brightness(1.12)}button:focus-visible{outline
   <div class="ov" id="muat"><h1>Ojol Rush</h1><i><u id="bar"></u></i><span id="mt">Memuat jalanan Jakarta</span></div>
 </div>
 <script src="js/versi.js"></script>
+<script src="js/lacak.js"></script><script>window.LACAK=window.LACAK||new Proxy({},{get:()=>()=>{}})/* game tetap jalan walau pencatat diblokir */</script>
 <script src="js/misi.js"></script>
 <script src="js/garasi.js"></script>
 <script src="js/racik.js"></script>
