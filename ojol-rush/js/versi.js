@@ -1,2 +1,2 @@
 /* Ditulis otomatis oleh scripts/siapkan.mjs di folder 20 setiap kali game ditayangkan. */
-window.VERSI={n:'5.6',t:'31 Desember 2026, 20.28 WIB'};
+window.VERSI={n:'5.7',t:'31 Desember 2026, 22.02 WIB'};

@@ -49,4 +49,4 @@ function isi(){const w=$('cIsi');w.innerHTML='';$('cOrang').className=tab==='ora
 function panel(b){$('karakter').hidden=!b;if(b){isi();buka(tab)}else if(PV)tutup()}
 $('cOrang').onclick=()=>{tab='orang';isi();buka(tab)};$('cRobot').onclick=()=>{tab='robot';isi();buka(tab)};
 terapkan();
-return{DAFTAR,pasang,helm,pakaiHelm,pilih,panel,lukis,get ini(){return ini},get buka(){return!!PV},get helmKaki(){return!!DAFTAR[ini].hk}}};
+return{get Q(){return Q},DAFTAR,pasang,helm,pakaiHelm,pilih,panel,lukis,get ini(){return ini},get buka(){return!!PV},get helmKaki(){return!!DAFTAR[ini].hk}}};

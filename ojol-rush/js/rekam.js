@@ -2,7 +2,7 @@
    Semua hasil disimpan di memori peramban pemain saja, tidak dikirim ke mana pun; hilang saat halaman ditutup kecuali disimpan. */
 window.REKAM=function(C){'use strict';const{cv,hd,D}=C,$=i=>document.getElementById(i);
 /* ================= SETELAN: ubah di sini ================= */
-const SISI=1280/* sisi terpanjang video */,FPS=30,MUTU=7e6/* bit per detik */,MAKS=180/* detik */,EKOR=4/* detik sesudah pertarungan otomatis berhenti */,FOTO=12,VIDEO=3/* yang disimpan sekaligus */;
+const SISI=1280/* sisi terpanjang video */,FPS=30,MUTU=7e6/* bit per detik */,MAKS=180/* detik */,MIN=3/* detik */,EKOR=4/* detik sesudah pertarungan otomatis berhenti */,FOTO=12,VIDEO=3/* yang disimpan sekaligus */;
 /* ========================================================= */
 const jepit=(v,a,b)=>v<a?a:v>b?b:v,mnt=t=>(t/60|0)+'.'+String(t%60|0).padStart(2,'0');
 const AT={papan:false,otomatis:false};try{Object.assign(AT,JSON.parse(localStorage.getItem('ojolrush_rekam')||'{}'))}catch(e){}const tulis=()=>{try{localStorage.setItem('ojolrush_rekam',JSON.stringify(AT))}catch(e){}};
@@ -28,7 +28,7 @@ function mulai(oto){if(rk)return false;if(!bisa()){C.kata('Peramban ini belum bi
  const q={m,c,g,oto,t0:performance.now(),lalu:0,buka:0};m.ondataavailable=e=>{if(e.data&&e.data.size)P.push(e.data)};m.onerror=()=>{q.gagal=1;henti()};
  m.onstop=()=>{tutup();if(rk===q)rk=null;tampil();const j=(m.mimeType||'video/webm').split(';')[0],b=new Blob(P,{type:j});if(!b.size||q.gagal&&b.size<9e4)return C.kata('Rekamannya gagal dibuat','#ff9a8a');simpan('video',b,/mp4/.test(j)?'mp4':'webm',(q.t1-q.t0)/1000);if(q.buka)panel(true);else C.kata('Rekaman masuk ke galeri. Buka tombol Kamera','#8fe9ff')};
  try{m.start(1000)}catch(e){tutup();return false}rk=q;sepi=0;tampil();C.kata(oto?'Pertarungan direkam':'Mulai merekam','#ff9a8a');return true}
-function henti(buka){if(!rk||rk.t1)return;rk.buka=buka;rk.t1=performance.now();try{rk.m.stop()}catch(e){rk=null;tampil()}}
+function henti(buka){if(!rk||rk.t1)return;/* penyusun video perlu waktu untuk mulai; rekaman terlalu pendek hanya berisi suara */const sisa=MIN*1000-(performance.now()-rk.t0);if(sisa>0&&!rk.gagal){if(!rk.tunggu){const q=rk;q.tunggu=1;C.kata('Rekaman paling pendek '+MIN+' detik, sebentar lagi berhenti','#ffd36b');setTimeout(()=>{if(rk===q)henti(buka)},sisa)}return}rk.buka=buka;rk.t1=performance.now();try{rk.m.stop()}catch(e){rk=null;tampil()}}
 const saklar=()=>rk?henti(true):mulai();
 /* dipanggil tepat setelah layar digambar, selagi isi kanvas masih ada */
 function setelahGambar(dt){if(mauFoto)jepret();if(kilat>0)kilat=Math.max(0,kilat-dt*4);if(!rk||rk.t1)return;const t=performance.now();if(t-rk.lalu>1000/FPS-4){rk.lalu=t;susun(rk.c,rk.g)}if((t-rk.t0)/1000>MAKS)henti()}

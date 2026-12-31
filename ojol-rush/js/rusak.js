@@ -30,7 +30,7 @@ const kaca=(x,y,z,n,ux=0,uz=0)=>D.debu(x,y+.9,z,{n,vx:ux*2,vz:uz*2,vy:3,sebar:2.
 const KNA=new Set();
 function kend(c,b,x,z,{diam=0}={}){if(b<MULAI)return;const A=c.a+(c.or||0),s=Math.sin(A),k=Math.cos(A),dx=x-c.x-(c.ox||0),dz=z-c.z-(c.oz||0),lx=(dx*k-dz*s)/((c.w||1.7)/2),lz=(dx*s+dz*k)/((c.p||4)/2),q=c.pn||(c.pn=[0,0,0]),n=jepit((b-1.6)*.034,.03,.62);
  if(Math.abs(lz)>Math.abs(lx)*.8){const i=lz>0?0:1;q[i]=Math.min(.95,q[i]+n)}if(Math.abs(lx)>=Math.abs(lz)*.55)q[2]=jepit(Math.abs(q[2])+n*.7,0,.5)*Math.sign(lx||1);
- c.luka=Math.min(1.4,(c.luka||0)+n*(c.t==='bus'||c.t==='truk'?.4:.85));if(c.luka>ASAP)KNA.add(c);const l=Math.hypot(dx,dz)||1,ux=dx/l,uz=dz/l;if(b>4.5){lepasan(x,c.y+.4,z,ux,uz,b,rona(c),Math.min(HP?4:8,1+b*.35|0));kaca(x,c.y,z,Math.min(26,b*1.4)|0,ux,uz);if(!diam)J.suara('kaca',{x,z,v:jepit(b*.035,.15,.7),r:1.25,ref:26});J.suara('besi',{x,z,v:jepit(b*.05,.2,1),r:1.3,ref:34})}if(b>8.5)aspal(x,z,c.y,2.2+b*.09,0)}
+ c.luka=Math.min(1.4,(c.luka||0)+n*(c.t==='bus'||c.t==='truk'||c.t==='tj'?.4:.85));if(c.luka>ASAP)KNA.add(c);const l=Math.hypot(dx,dz)||1,ux=dx/l,uz=dz/l;if(b>4.5){lepasan(x,c.y+.4,z,ux,uz,b,rona(c),Math.min(HP?4:8,1+b*.35|0));kaca(x,c.y,z,Math.min(26,b*1.4)|0,ux,uz);if(!diam)J.suara('kaca',{x,z,v:jepit(b*.035,.15,.7),r:1.25,ref:26});J.suara('besi',{x,z,v:jepit(b*.05,.2,1),r:1.3,ref:34})}if(b>8.5)aspal(x,z,c.y,2.2+b*.09,0)}
 /* mobil lalu lintas yang ringsek berhenti dulu, pengemudinya turun menggerutu dalam hati */
 function mogok(c,b){if(b>8&&c.r&&c.mogok!==undefined)c.mogok=Math.max(c.mogok||0,8+acak()*8)}
 /* ---------- menabrak tembok: (nx,nz) arah keluar dari tembok ---------- */
