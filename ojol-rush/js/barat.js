@@ -62,19 +62,27 @@ const TEMPAT={cipondoh:p(0,-16560,2320),kantor:[2584,-3576]};
 /* halte Transjakarta koridor 3 di median Daan Mogot, letak menurut OpenStreetMap */
 const HALTE=[['PESAKIH',-12392],['SUMUR BOR',-11937],['RAWA BUAYA',-11179],['JEMBATAN BARU',-10660],['PULO NANGKA',-9860],['JEMBATAN GANTUNG',-8615],['TAMAN KOTA',-7672],['DAMAI',-5764],['JELAMBAR',-4620]];
 const SPBU=[[-16330,-225],[-14867,-1780],[-12800,-2190],[-11600,-2440],[-9102,-2240],[-6773,-1930],[-5000,-1140]],BENGKEL=[[-16440,-700],[-14000,-1900],[-10300,-2300],[-7900,-2090]];
+/* ================= digabung ke mode jelajah ================= */
+const PULANG=!!G.PULANG||typeof location!=='undefined'&&new URLSearchParams(location.search).get('mode')==='pulang';
+/* Daan Mogot dibelokkan halus ke ujung Jl. Latumeten, dan jalan yang menindih kota lama tidak dipakai */
+const DMG=[...DM.filter(p=>p[0]<-7100).map(p=>px(...p)),[-35,42],[-29,57],[-20,61]];
+const TOLB=[[285,478],[320,446],[352,433],[400,428],[470,428],[560,418],[640,410],[700,428],[760,441]].map(p=>[p[0]/.32-3865,p[1]/.32-4301]),TOLA={datar:70,naik:210,gerbang:42};/* sumbu tol dari Cipondoh, meter dunia */
+const pxW=p=>[p[0]/5.76+186.3,p[1]/5.76+701.3];
+const GABUNG=[['Jl. Daan Mogot','a',DMG],['Jl. Daan Mogot','k',[[-20,61],[-4,60]]],['Akses Tol Cipondoh','k',[pxW(TOLB[0]),pxW([TOLB[0][0]-58,TOLB[0][1]+55])]],...JALAN.filter(j=>!/^Jl\. (Daan Mogot|Tanjung Duren Raya|Prof\. Dr\. Latumeten|Pangeran Tubagus Angke)$/.test(j[0])).map(j=>j[0]==='Jl. Arjuna'?[j[0],j[1],[...j[2].slice(0,-2),[-24,187.4],[-4,186]]]:j),['Jl. Pangeran Tubagus Angke','k',[[-35,30],[-27,2],[-24,-18]]]];
+/* jalan kampung tidak dibuat di bawah bagian tol yang masih rendah */const hindar=(x,z)=>{let s=0;for(let i=1;i<TOLB.length&&s<330;i++){const a=TOLB[i-1],b=TOLB[i],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz),t=Math.min(1,Math.max(0,((x-a[0])*dx+(z-a[1])*dz)/l/l));if(Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)<19&&s+l*t<300)return true;s+=l}return false};
 const X0=w(-17900,0)[0],TB=-2120,XL=-1073;/* batas barat; di selatan TB dan barat XL tidak dibangun */
 /* bangunan khusus. K: pembantu dari js/kota.js */
 function bangunan(K){G.CIPONDOH(G.BARAT,K);MR.bangunan(K);const{T,T_,tempat,besar,spbu,bengkel,papanTulis,M4,M,LARANG,kpl,N0}=K;
- T_('Mal Ciputra',...px(-4560,-770),26,/Parman|Daan Mogot/,1500,besar(70,34,58,'f_krem','MAL CIPUTRA',{podium:22,ty:16.5,tw:28,th:4}),{isi:[82,46],peta:1});
+ if(PULANG)T_('Mal Ciputra',...px(-4560,-770),26,/Parman|Daan Mogot/,1500,besar(70,34,58,'f_krem','MAL CIPUTRA',{podium:22,ty:16.5,tw:28,th:4}),{isi:[82,46],peta:1});
  T_('Mal Cengkareng',...px(-10850,-2440),26,/Daan Mogot/,1300,besar(66,34,34,'f_putih','MAL CENGKARENG',{podium:18,ty:14,tw:30,th:3.6,bg:'#7d1f2b'}),{isi:[78,46],peta:1});
- T_('RS Tarumanagara',...px(-4640,-1000),22,/Daan Mogot/,1100,besar(40,20,36,'f_putih','RUMAH SAKIT',{podium:10,fg:'#1d5a8a'}),{isi:[52,32],peta:1});
+ if(PULANG)T_('RS Tarumanagara',...px(-4640,-1000),22,/Daan Mogot/,1100,besar(40,20,36,'f_putih','RUMAH SAKIT',{podium:10,fg:'#1d5a8a'}),{isi:[52,32],peta:1});
  T_('Kampus Daan Mogot',...px(-8300,-2230),22,/Daan Mogot/,1100,besar(46,20,30,'f_bata','KAMPUS DAAN MOGOT',{podium:10}),{isi:[58,32],peta:1});
  /* Terminal Kalideres: peron beratap di sisi utara */
  T_('Terminal Kalideres',...px(-13440,-2290),16,/Daan Mogot/,1100,(N,p,m)=>{N.kotak('betonjln',0,.05,0,64,.1,34);for(const z of[-9,1,11]){N.kotak('birubengkel',0,5,z,54,.3,5);for(let i=0;i<8;i++)N.kotak('putihpolos',-25+i*7.1,2.5,z,.35,5,.35);N.kotak('f_trotoar',0,.18,z,54,.26,3)}N.kotak('putih',0,4,-15.4,50,8,4);papanTulis(p.g,['TERMINAL KALIDERES'],m.clone().multiply(M4(0,6.9,13.8)),22,2.4,{fg:'#fff',bg:'#1f4f8f',malam:1.5});for(const x of[-10.4,10.4])N.kotak('putihpolos',x,3.2,13.5,.4,6.4,.4)},{isi:[66,36],peta:1});
- for(const q of SPBU)T_('SPBU',...px(...q),8.4,/Daan Mogot|Hasanudin/,420,spbu,{isi:[26,18],peta:1});
+ for(const q of SPBU)if(PULANG||q[0]<-6900)T_('SPBU',...px(...q),8.4,/Daan Mogot|Hasanudin/,420,spbu,{isi:[26,18],peta:1});
  for(const q of BENGKEL)T_('Bengkel',...px(...q),7,/Daan Mogot|Hasanudin/,380,bengkel,{isi:[18,15],peta:1});
  /* halte: di atas median, dengan jembatan penyeberangan */
- for(const[n,a]of HALTE){let i=0;while(i<DM.length-2&&DM[i+1][0]<a)i++;const t=(a-DM[i][0])/(DM[i+1][0]-DM[i][0]),b=DM[i][1]+(DM[i+1][1]-DM[i][1])*t,q=w(a,b),e=M.dekat(q[0],q[1],120,r=>r.n==='Jl. Daan Mogot'&&r.L-r.t0-r.t1>56);if(!e)continue;const r=e.r,d=Math.min(Math.max(e.d,r.t0+28),r.L-r.t1-28),o=M.pada(r,d,0,{}),ry=Math.atan2(-o.dz,o.dx);
+ /* di mode jelajah haltenya dibuat js/jalur.js dan busnya bisa dinaiki */if(PULANG)for(const[n,a]of HALTE){let i=0;while(i<DM.length-2&&DM[i+1][0]<a)i++;const t=(a-DM[i][0])/(DM[i+1][0]-DM[i][0]),b=DM[i][1]+(DM[i+1][1]-DM[i][1])*t,q=w(a,b),e=M.dekat(q[0],q[1],120,r=>r.n==='Jl. Daan Mogot'&&r.L-r.t0-r.t1>56);if(!e)continue;const r=e.r,d=Math.min(Math.max(e.d,r.t0+28),r.L-r.t1-28),o=M.pada(r,d,0,{}),ry=Math.atan2(-o.dz,o.dx);
   for(let u=-22;u<=22;u++)for(let v=-3;v<=3;v++)LARANG.add(kpl(o.x+o.dx*u-o.dz*v,o.z+o.dz*u+o.dx*v));
   tempat('Halte '+n,o.x,o.z,ry,700,(N,p,m)=>{N.kotak('f_beton',0,.5,0,30,.9,2.7);for(let k=0;k<7;k++)for(const z of[-1.25,1.25])N.kotak('logam',-14.4+k*4.8,2.3,z,.12,2.8,.12);for(const z of[-1.28,1.28])N.kotak('f_kacabiru',0,1.75,z,28.4,1.4,.05);N.kotak('putih',0,3.85,0,31,.22,3.1);N.kotak('merahspbu',0,4.05,0,31,.18,.5);
     /* jembatan penyeberangan melintang */N.kotak('f_beton',19.5,5.9,0,2.6,.35,40);for(const x of[18.3,20.7])N.kotak('logam',x,6.6,0,.08,1.1,40);N.kotak('atapseng',19.5,8.5,0,3,.1,40);for(const z of[-17.6,17.6])N.kotak('f_beton',19.5,2.9,z,.7,5.8,.7);N.kotak('f_beton',19.5,2.9,0,.7,5.8,.7);
@@ -94,5 +102,5 @@ const PERJALANAN={laju:.09,/* menit kota per detik: 80 menit jadi 14,8 menit mai
 /* pilihan jalur: ruas di luar jalur pilihan dibuat lebih mahal bagi penunjuk arah, tetapi tetap boleh dilewati */
 const XK=w(-14700,0)[0],XR=MR.wm(-11300,2200)[0];
 PERJALANAN.jalur={mogot:{n:'Daan Mogot',jam:370,batasPulang:1100,obrolan:{pergi:PERJALANAN.pergi.obrolan,pulang:PERJALANAN.pulang.obrolan}},meruya:{n:'Meruya',jam:360,/* sedikit lebih jauh, jadi berangkat 06.00 */batasPulang:1110,obrolan:MR.OBROLAN}};
-G.BARAT={jalur:'mogot',bobot(r){return this.jalur==='meruya'?r.P[0][0]<XL&&!MR.JALUR.test(r.n)&&!/Hasyim Ashari T/.test(r.n)?4:1:MR.JALUR.test(r.n)?4:1},S,w,px,JALAN,KALI,TEMPAT,X0,TB,XL,buang:/^Jl\. Latumeten$/,/* kawasan tanpa gedung kantor: Cipondoh, Pondok Bahar, Raden Saleh */rendah:(x,z)=>x<XK||x<XR&&z>-2950,kosong:[kotakP(DANAU)],KELAS,DANAU,DERMAGA,REL,potongRel,tanpaLampu,bangunan,PERJALANAN};
+G.BARAT={pulang:PULANG,GABUNG,TOLB,TOLA,hindar,HALTE:HALTE.filter(h=>h[1]<-7100).map(([n,a])=>{let i=0;while(i<DM.length-2&&DM[i+1][0]<a)i++;const t=(a-DM[i][0])/(DM[i+1][0]-DM[i][0]);return[n,...px(a,DM[i][1]+(DM[i+1][1]-DM[i][1])*t)]}),jalur:'mogot',bobot(r){return!PULANG?1:this.jalur==='meruya'?r.P[0][0]<XL&&!MR.JALUR.test(r.n)&&!/Hasyim Ashari T/.test(r.n)?4:1:MR.JALUR.test(r.n)?4:1},S,w,px,JALAN,KALI,TEMPAT,X0,TB,XL:PULANG?XL:XL-40,buang:/^Jl\. Latumeten$/,/* kawasan tanpa gedung kantor: Cipondoh, Pondok Bahar, Raden Saleh */rendah:(x,z)=>x<XK||x<XR&&z>-2950,kosong:[kotakP(DANAU)],KELAS,DANAU,DERMAGA,REL,potongRel,tanpaLampu,bangunan,PERJALANAN};
 if(typeof module!=='undefined')module.exports=G.BARAT})(typeof window!=='undefined'?window:globalThis);

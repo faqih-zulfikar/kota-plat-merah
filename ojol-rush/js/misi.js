@@ -6,7 +6,8 @@
    obrolan: [bagian perjalanan 0 sampai 1, pengirim, pesan]. */
 window.TEMPAT_MISI={ // [x, z] meter dunia; dicarikan tepi jalan terdekat, kecuali yang bertanda 1
  gbk:[369,-445.6,1],kemenkeu:[2584,-3576],sarinah:[1621,-2496],hi:[1570,-1940],monas:[1606,-3228],gambir:[2107,-3186],istiqlal:[2170,-3486],katedral:[2236,-3684],banteng:[2410,-3528],
- dukuh:[1546,-1505],sahid:[1392,-986],bursa:[643,-123],plasa:[-70,-53],sency:[-104,114],kokas:[2857,-42],abang:[1029,-2530],cp:[-371,-3301],pelni:[294,-2191],dpr:[228,-1205],istora:[514,-337],shangri:[1301,-1444]};
+ dukuh:[1546,-1505],sahid:[1392,-986],bursa:[643,-123],plasa:[-70,-53],sency:[-104,114],kokas:[2857,-42],abang:[1029,-2530],cp:[-371,-3301],pelni:[294,-2191],dpr:[228,-1205],istora:[514,-337],shangri:[1301,-1444],
+ /* wilayah barat, js/barat.js */cipondoh:[-3463,-2702],kalideres:[-2652,-4021]};
 window.MISI_KOTA=[
 {id:'map-merah',jenis:'paket',barang:'map',n:'Map Merah Tertinggal',titik:[['Bangku cadangan GBK','gbk','Ambil map'],['Gerbang Kompleks Kemenkeu','kemenkeu','Serahkan map']],
  isi:'Mbak Rini jogging subuh di GBK, map merah bahan rapatnya ketinggalan di bangku cadangan. Rapat sebentar lagi mulai dan yang bawa map cuma dia.',
@@ -63,5 +64,13 @@ window.MISI_KOTA=[
 {id:'undangan-sore',jenis:'paket',barang:'map',sibuk:1,jam:1010,n:'Undangan Rapat Kemarin',titik:[['Gerbang Kompleks Kemenkeu','kemenkeu','Ambil undangan'],['Sarinah, lantai kantor','sarinah','Serahkan undangan'],['Grand Sahid','sahid','Serahkan undangan'],['Istora','istora','Serahkan undangan']],longgar:1.25,aksi:'Undangan',
  isi:'Tiga undangan harus sampai hari ini lewat jalanan jam pulang kantor. Rapatnya kemarin, tapi undangannya tetap wajib ada tanda terimanya.',
  obrolan:[[0,'Mbak Sari','Kalau ditanya kenapa telat, jawab "menunggu disposisi", ya Pak.'],[.4,'Mbak Sari','Yang penting tanda terimanya, Pak. Isinya memang jarang dibaca.'],[.8,'Mbak Sari','Oh iya, notulennya sudah jadi duluan. Bapak tercatat hadir.']],
- sampai:['Semua undangan tersampaikan','Mbak Sari: "Lengkap! Sekarang rapatnya sah pernah terjadi."'],telat:['Sampai, tapi kantornya sudah gelap','Mbak Sari: "Selipkan di bawah pintu saja, Pak. Biasanya juga begitu."']}
+ sampai:['Semua undangan tersampaikan','Mbak Sari: "Lengkap! Sekarang rapatnya sah pernah terjadi."'],telat:['Sampai, tapi kantornya sudah gelap','Mbak Sari: "Selipkan di bawah pintu saja, Pak. Biasanya juga begitu."']},
+{id:'bekal-cipondoh',jenis:'makanan',n:'Bekal dari Cipondoh',titik:[['Situ Cipondoh','cipondoh','Ambil bekal'],['Gerbang Kompleks Kemenkeu','kemenkeu','Serahkan bekal']],longgar:1.25,
+ isi:'Pak Hadi berangkat subuh dari Cipondoh, bekalnya ketinggalan di meja makan. Istrinya minta bekal itu sampai sebelum Pak Hadi menemukan kantin.',
+ obrolan:[[0,'Bu Hadi','Isinya telur balado, Pak. Tolong jangan dimiringkan, nanti nasinya ikut merah.'],[.3,'Bu Hadi','Lewat Daan Mogot atau Meruya sama saja, Pak. Sama-sama lama.'],[.6,'Pak Hadi','Pak, saya sudah lapar. Tapi saya bilang ke istri belum.'],[.88,'Pak Hadi','Saya di gerbang. Tadi khilaf beli gorengan dua. Jangan bilang ya.']],
+ sampai:['Bekalnya masih hangat','Pak Hadi: "Wah, telur balado. Persis seperti kemarin. Dan kemarinnya."'],telat:['Bekal sampai, jam makan siang lewat','Pak Hadi: "Tidak apa-apa. Saya makan dua kali demi rumah tangga."']},
+{id:'mutasi-kalideres',jenis:'penumpang',orang:'w2',baju:'biru',n:'Mutasi ke Kalideres',titik:[['Stasiun Gambir','gambir','Naikkan penumpang'],['Terminal Kalideres','kalideres','Turunkan penumpang']],longgar:1.2,
+ isi:'Bu Wulan baru dimutasi. Di surat tertulis "wilayah Jakarta". Suratnya tidak bilang Jakarta yang sebelah mana.',
+ obrolan:[[0,'Bu Wulan','Katanya cuma pindah meja, Pak. Mejanya saja yang pindah jauh.'],[.35,'Bu Wulan','Ini masih Jakarta kan, Pak? Saya tanya karena di surat saya harus tetap Jakarta.'],[.7,'Bu Wulan','Kalau saya berangkat subuh tiap hari, itu dihitung dinas luar tidak ya?'],[.92,'Bu Wulan','Itu terminalnya. Kantor saya di belakangnya. Belakangnya lagi.']],
+ sampai:['Resmi bertugas','Bu Wulan: "Terima kasih, Pak. Besok jam segini jemput saya lagi. Pulangnya juga."'],telat:['Sampai, kantornya sudah tutup','Bu Wulan: "Tidak apa-apa, Pak. Absen pertamanya memang harus berkesan."']}
 ];

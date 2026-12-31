@@ -4,10 +4,12 @@
    supaya letak gedung dan pohon tidak berubah. */
 window.JALUR=function(A){'use strict';
 /* ================= SETELAN: ubah di sini ================= */
+const M_BARAT=A.M.BR;/* wilayah barat ikut dimuat, js/barat.js */
 const KORIDOR=[/* nomor, jalan yang dilewati, nama ujung (awal, akhir), halte [nama, titik di peta acuan] */
  {no:'1',re:/^Jl\. (Jend\. Sudirman|M\.H\. Thamrin|Medan Merdeka Barat|Majapahit|Gajah Mada)$/,ujung:['BLOK M','KOTA'],halte:[['BUNDARAN SENAYAN',240,711],['SENAYAN',300,670],['BENDUNGAN HILIR',384,611],['KARET',419,565],['DUKUH ATAS',447,500],['TOSARI',457,395],['M.H. THAMRIN',460,300],['MONAS',0,0,-476,190],['HARMONI',0,0,-490,-420]]},
  {no:'9',re:/^Jl\. (Gatot Subroto|S\. Parman)$/,ujung:['PINANG RANTI','PLUIT'],halte:[['GATOT SUBROTO',395,697],['SENAYAN JCC',290,556],['SLIPI PETAMBURAN',185,395],['SLIPI KEMANGGISAN',169,290],['GROGOL',92,100]]},
- {no:'6',re:/^Jl\. H\.R\. Rasuna Said$/,ujung:['DUKUH ATAS','RAGUNAN'],halte:[['SETIABUDI',533,512],['KUNINGAN MADYA',546,585],['KARET KUNINGAN',549,655]]}];
+ {no:'6',re:/^Jl\. H\.R\. Rasuna Said$/,ujung:['DUKUH ATAS','RAGUNAN'],halte:[['SETIABUDI',533,512],['KUNINGAN MADYA',546,585],['KARET KUNINGAN',549,655]]},
+ ...(M_BARAT?[{no:'3',re:/^Jl\. Daan Mogot$/,ujung:['KALIDERES','GROGOL'],halte:M_BARAT.HALTE}]:[])];
 const LEBAR=[1.62,5.12]/* tepi jalur merah dari as jalan */,PISAH=5.33/* letak pembatas */,LANTAI=1.05,PJG=13/* setengah panjang peron */,JPO=5.7,RAMBU=14/* papan arah paling banyak */;
 /* ========================================================= */
 const{T,HP,V,M,K,MX,Bangun,SKALA,tempat,TEMPAT,LARANG,kpl,papanTulis,setPadat,tembokPadat,tinggiPoli,tex,WL,noda}=A,PI=Math.PI,GX=(a,b)=>PETA.W(a,b);
