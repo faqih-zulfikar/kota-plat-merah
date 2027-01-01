@@ -2,6 +2,7 @@
    Ruang   = satu kota (maksimal MAKS orang). Meneruskan gerak dan chat, tidak menyimpan chat.
    Balap   = ruang balapan Ojol Rush untuk 2 sampai 10 pemain, lihat balap.js.
    Keliling = ruang jelajah bersama Ojol Rush sampai 10 pemain, lihat keliling.js.
+   Gokart  = ruang balapan Balapan Lucu untuk 1 sampai 4 pemain, lihat gokart.js.
    Catatan = laporan pemain (30 hari) dan daftar blokir.
    Pesan klien: halo, g (gerak), c (chat), tp (tampang), st (status), lapor, sv (suara, lihat suara.js). Teks "p" dijawab "q" tanpa membangunkan objek. */
 import {DurableObject} from 'cloudflare:workers';
@@ -10,6 +11,7 @@ import {Suara,adaSuara} from './suara.js';
 import {periksa,sah,LAJU,TABUNG} from './gerak.js';
 export {Balap} from './balap.js';
 export {Keliling} from './keliling.js';
+export {Gokart} from './gokart.js';
 const MAKS=25,UMUM=12,JAM=3600e3;
 const J=JSON.stringify,angka=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.max(a,Math.min(b,v)):0},bulat=(v,m)=>{v=v|0;return v>=0&&v<=m?v:0};
 const LK=[3,7,3,1,5,9,1,4,5,3,12];   /* nilai tertinggi: kulit, baju, celana, perempuan, jilbab, topi, kacamata, corak, punggung, alas, golongan */
@@ -76,12 +78,12 @@ const $=i=>document.getElementById(i);async function muat(b){const r=await fetch
 $('f').onsubmit=e=>{e.preventDefault();muat()}</script></html>`;
 
 export default{async fetch(req,env){const u=new URL(req.url),catatan=()=>env.CATATAN.get(env.CATATAN.idFromName('pusat'));
-  if(u.pathname==='/ws'||u.pathname==='/balap'||u.pathname==='/keliling'){if(req.headers.get('upgrade')!=='websocket')return new Response('perlu websocket',{status:426});
-    const asal=req.headers.get('origin')||'';if(!env.ASAL.split(',').includes(asal)&&!(env.UJI&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(asal)))return new Response('asal ditolak',{status:403});
+  if(u.pathname==='/ws'||u.pathname==='/balap'||u.pathname==='/keliling'||u.pathname==='/gokart'){if(req.headers.get('upgrade')!=='websocket')return new Response('perlu websocket',{status:426});
+    const asal=req.headers.get('origin')||'';if(!(u.pathname==='/gokart'?env.ASAL_GOKART||'':env.ASAL).split(',').includes(asal)&&!(env.UJI&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(asal)))return new Response('asal ditolak',{status:403});
     const ip=req.headers.get('cf-connecting-ip')||'lokal',g=env.GARAM||'kota',did=(u.searchParams.get('d')||'').replace(/[^\w-]/g,'').slice(0,40)||'tanpa',ipS=await sidik(g+ip),h=await sidik(g+ip+(req.headers.get('user-agent')||''));
     if(await catatan().cek([h,did]))return tutupDengan(4003,'diblokir sementara');
     const kode=(u.searchParams.get('r')||'').toUpperCase(),pribadi=/^[A-HJ-NP-Z2-9]{5}$/.test(kode);if(kode&&!pribadi)return tutupDengan(4004,'kode salah');
-    if(u.pathname!=='/ws'){const N=u.pathname==='/balap'?env.BALAP:env.KELILING;if(!pribadi)return tutupDengan(4004,'kode salah');const q=new Request(req);q.headers.set('x-ruang',kode);q.headers.set('x-sesi',(u.searchParams.get('s')||'').replace(/[^\w-]/g,'').slice(0,40));q.headers.set('x-baru',u.searchParams.get('baru')==='1'?'1':'0');const r=await N.get(N.idFromName(kode)).fetch(q);return r.status===101?r:tutupDengan(...({409:[4010,'kode terpakai'],404:[4005,'ruang tidak ada'],429:[4009,'penuh'],423:[4006,'sedang balapan']}[r.status]||[4000,'gagal']))}
+    if(u.pathname!=='/ws'){const N=u.pathname==='/balap'?env.BALAP:u.pathname==='/gokart'?env.GOKART:env.KELILING;if(!pribadi)return tutupDengan(4004,'kode salah');const q=new Request(req);q.headers.set('x-ruang',kode);q.headers.set('x-sesi',(u.searchParams.get('s')||'').replace(/[^\w-]/g,'').slice(0,40));q.headers.set('x-baru',u.searchParams.get('baru')==='1'?'1':'0');const r=await N.get(N.idFromName(kode)).fetch(q);return r.status===101?r:tutupDengan(...({409:[4010,'kode terpakai'],404:[4005,'ruang tidak ada'],429:[4009,'penuh'],423:[4006,'sedang balapan']}[r.status]||[4000,'gagal']))}
     for(let i=1;i<=(pribadi?1:UMUM);i++){const n=pribadi?kode:'umum-'+i,q=new Request(req);q.headers.set('x-ip',ipS);q.headers.set('x-sidik',h);q.headers.set('x-did',did);q.headers.set('x-ruang',n);
       const r=await env.RUANG.get(env.RUANG.idFromName(n)).fetch(q);if(r.status===101)return r;if(r.status===429)return tutupDengan(4029,'terlalu banyak dari satu jaringan')}
     return tutupDengan(4009,'penuh')}
