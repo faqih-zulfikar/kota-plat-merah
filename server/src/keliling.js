@@ -5,7 +5,7 @@ import {DurableObject} from 'cloudflare:workers';
 import {namaAman} from './saring.js';
 import {pukulan,jauh} from './pukulan.js';
 const MAKS=10,NSAPA=8,NG=21,NM=17,MM=5,DIAM=9e4;
-const J=JSON.stringify,angka=(v,m=5000)=>{v=+v;return Number.isFinite(v)?Math.max(-m,Math.min(m,v)):0};
+const J=JSON.stringify,angka=(v,m=9000)=>{v=+v;return Number.isFinite(v)?Math.max(-m,Math.min(m,v)):0};
 export class Keliling extends DurableObject{
   constructor(ctx,env){super(ctx,env);ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('p','q'));this.laju=new Map();this.pos=new Map();this.mon=new Map();/* yang sedang memulai mode kiamat: robot dan monsternya 500 meter, jadi jangkauannya ikut besar */this.kia=new Set();ctx.blockConcurrencyWhile(async()=>{this.t0=await ctx.storage.get('t0')||0})}
   soket(){return this.ctx.getWebSockets().filter(w=>w.readyState===1&&!w.deserializeAttachment().pergi).sort((a,b)=>a.deserializeAttachment().t0-b.deserializeAttachment().t0)}
