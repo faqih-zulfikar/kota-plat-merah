@@ -3,7 +3,7 @@
    Pesan klien: halo, atur (pembalap, siap), ruang (sirkuit, tingkat; tuan rumah), mulai, g (gerak), x (kejadian), cp (titik cek), bf (lawan komputer finis). */
 import {DurableObject} from 'cloudflare:workers';
 import {namaAman} from './saring.js';
-const MAKS=4,NCP=12,HITUNG=4200,JEDA_CP=2500,TUNGGU=45e3,BATAS=12*60e3,SIRKUIT=['meja','kemenkeu','monas','gbk','semanggi'],TINGKAT=['santai','normal','lembur'];
+const MAKS=4,NCP=12,HITUNG=4200,JEDA_CP=2500,TUNGGU=45e3,BATAS=12*60e3,SIRKUIT=['meja','kemenkeu','monas','gbk','semanggi','mainan'],TINGKAT=['santai','normal','lembur'];
 const J=JSON.stringify,angka=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.max(a,Math.min(b,v)):0},bulat=(v,m)=>{v=v|0;return v>=0&&v<=m?v:0};
 const BATAS_G=[[0,3],[-100,20000],[-9,20],[-2,60],[-2,2],[-20,120],[0,1023]],BATAS_X=[[1,4],[0,3],[0,20],[0,1e9],[-100,20000],[-20,20],[-1,1],[-1,3]];
 const AWAL=()=>({st:0,sirkuit:'meja',tingkat:'normal',t0:0,bot:{}});
